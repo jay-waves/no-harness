@@ -1,0 +1,14 @@
+{"trials":[
+  {"task":"ledger","mode":"one","pair":1,"stages":[{"command_tokens":102},{"command_tokens":198},{"command_tokens":330},{"command_tokens":392},{"command_tokens":482},{"command_tokens":617},{"command_tokens":442},{"command_tokens":495}]},
+  {"task":"ledger","mode":"ssh","pair":1,"stages":[{"command_tokens":159},{"command_tokens":284},{"command_tokens":295},{"command_tokens":448},{"command_tokens":456},{"command_tokens":667},{"command_tokens":246},{"command_tokens":435}]},
+  {"task":"telemetry","mode":"one","pair":1,"stages":[{"command_tokens":108},{"command_tokens":202},{"command_tokens":293},{"command_tokens":386},{"command_tokens":424},{"command_tokens":508},{"command_tokens":598},{"command_tokens":577}]},
+  {"task":"telemetry","mode":"ssh","pair":1,"stages":[{"command_tokens":68},{"command_tokens":267},{"command_tokens":327},{"command_tokens":496},{"command_tokens":450},{"command_tokens":451},{"command_tokens":823},{"command_tokens":608}]},
+  {"task":"configuration","mode":"one","pair":1,"stages":[{"command_tokens":83},{"command_tokens":241},{"command_tokens":339},{"command_tokens":373},{"command_tokens":352},{"command_tokens":499},{"command_tokens":968},{"command_tokens":1239}]},
+  {"task":"configuration","mode":"ssh","pair":1,"stages":[{"command_tokens":123},{"command_tokens":339},{"command_tokens":332},{"command_tokens":379},{"command_tokens":468},{"command_tokens":1218},{"command_tokens":780},{"command_tokens":984}]},
+  {"task":"ledger","mode":"ssh","pair":2,"stages":[{"command_tokens":147},{"command_tokens":255},{"command_tokens":416},{"command_tokens":530},{"command_tokens":513},{"command_tokens":733},{"command_tokens":245},{"command_tokens":394}]},
+  {"task":"ledger","mode":"one","pair":2,"stages":[{"command_tokens":102},{"command_tokens":210},{"command_tokens":359},{"command_tokens":540},{"command_tokens":452},{"command_tokens":549},{"command_tokens":548},{"command_tokens":577}]},
+  {"task":"configuration","mode":"ssh","pair":2,"stages":[{"command_tokens":125},{"command_tokens":291},{"command_tokens":351},{"command_tokens":348},{"command_tokens":436},{"command_tokens":677},{"command_tokens":672},{"command_tokens":822}]},
+  {"task":"configuration","mode":"one","pair":2,"stages":[{"command_tokens":82},{"command_tokens":271},{"command_tokens":307},{"command_tokens":293},{"command_tokens":366},{"command_tokens":567},{"command_tokens":745},{"command_tokens":1075}]},
+  {"task":"telemetry","mode":"ssh","pair":2,"stages":[{"command_tokens":158},{"command_tokens":297},{"command_tokens":351},{"command_tokens":382},{"command_tokens":505},{"command_tokens":496},{"command_tokens":746},{"command_tokens":552}]},
+  {"task":"telemetry","mode":"one","pair":2,"stages":[{"command_tokens":108},{"command_tokens":246},{"command_tokens":333},{"command_tokens":372},{"command_tokens":417},{"command_tokens":543},{"command_tokens":656},{"command_tokens":712}]}
+]}

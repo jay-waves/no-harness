@@ -12,6 +12,7 @@ __pycache__/
 # Local experiment downloads, binaries, and raw results
 /experiments/.work/
 /experiments/results/*
+!/experiments/results/evolution-checkpoint-tokens.json
 !/experiments/results/inventory-evolution.json
 !/experiments/results/inventory-evolution-diagnostic.json
 !/experiments/results/inventory-evolution.svg

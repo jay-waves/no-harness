@@ -1,6 +1,6 @@
 import { scaleLinear } from '@visx/scale'
 import { Area, LinePath } from '@visx/shape'
-import baselineTrials from '../../experiments/results/evolution.json?checkpoint-tokens'
+import baselineTrials from '../../experiments/results/evolution-checkpoint-tokens.json?checkpoint-tokens'
 import inventoryTrials from '../../experiments/results/inventory-evolution.json?checkpoint-tokens'
 
 const trials = [...baselineTrials, ...inventoryTrials]
