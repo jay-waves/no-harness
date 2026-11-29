@@ -251,6 +251,8 @@ An earlier completed diagnostic run used the ambiguous checkpoint 2 wording “o
 
 ![Inventory allocation experiment cumulative tokens and strict passes](experiments/results/inventory-evolution.svg)
 
+The presentation compares all four tasks over their first eight checkpoints. Both paths passed all 64 checkpoint visits per path in this window. The submitted command totals were 30,849 tokens for SSH and 27,711 for the persistent REPL, a reduction of 10.2%. Inventory contributed 9,304 SSH tokens and 7,033 REPL tokens. The full Inventory results above cover all 16 checkpoints.
+
 [Primary per-checkpoint data](experiments/results/inventory-evolution.json) · [Ambiguous-contract diagnostic data](experiments/results/inventory-evolution-diagnostic.json) · [Runner and reproduction](experiments/README.md#experiment-2-progressive-inventory-allocation)
 
 ## Repeated queries against a remote join
@@ -335,6 +337,8 @@ The first Bash statement records when the script begins. Launch time runs from t
 | 16,433 | Fresh PowerShell → Docker exec → Bash | 176.33 ms | 183.88 ms | 224.01 ms | 133.0 MiB |
 | 16,433 | Warm PowerShell → Docker exec → Bash | 50.87 ms | 52.89 ms | 54.57 ms | 154.4 MiB |
 | 16,433 | ∅ne worker → warm Bash | 18.66 ms | 19.95 ms | 19.30 ms | 16.1 MiB |
+
+The throughput follow-up reused the 1,073-byte script and the three launch paths above. Each path ran five batches of 25 serial commands after three warm-up calls. The driver waited for completion and checked the result before dispatching the next command. Median batch throughput was 4.56 commands/s for fresh PowerShell, 18.96 for warm PowerShell, and 398.26 for the local ∅ne worker. These measurements reproduce the command path used in the Windows and PowerShell workflow on the test host described above.
 
 The codec microbenchmarks separately time PowerShell quote construction and parsing, the Docker Exec Create JSON body, and ∅ne's actual JSON request frame. Values are microseconds per operation. Bash syntax checking is amortized over 512 commands from a local file. The PowerShell parsing measurement excludes native process creation. The JSON measurements use in-memory I/O and exclude the Docker daemon's HTTP and container runtime work. [Docker Exec Create request schema](https://github.com/moby/moby/blob/docker-v29.9.2/api/types/container/exec_create_request.go)
 

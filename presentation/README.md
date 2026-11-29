@@ -14,6 +14,8 @@ npm run preview
 
 Use `npm run dev` for authoring. The Pages build in `dist/` uses relative paths and hash navigation. Open `dist-single/index.html` directly to use the standalone build.
 
+To export a PDF in Chrome, press **Ctrl+P** (**Cmd+P** on macOS) while the deck has focus. The deck opens its print view and starts printing after all slides are laid out. You can also open the print view directly with `?print-pdf` before any slide hash and print from there. Select **Save as PDF**, enable **Background graphics**, and disable **Headers and footers**. Keep the default scale and margins so Chrome uses the deck's page size.
+
 Edit `slides.md` for slide content, `---` separators, and `Notes:` speaker notes. Use `<!-- diagram: name.d2 -->` and `<!-- alt: Diagram description -->` on diagram slides. Edit the deck diagrams in `diagrams/` and the proposal diagrams in the root Mermaid files. Both deck builds include the rendered SVGs and their icons. Use standalone `$$` fences for display math. Global typography, spacing, and palette aliases live in `styles/index.css`.
 
 The [root README](../README.md) documents CI, Pages, and tag releases.

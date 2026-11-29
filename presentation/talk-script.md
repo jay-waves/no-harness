@@ -1,45 +1,43 @@
 # ∅ne Presentation Script
 
-**Target time** — 4 minutes 30 seconds, including slide changes.
+**Target time** — About 4 minutes 10 seconds, including slide changes.
 
-## 0:00–0:50 · Background
+## 0:00–0:45 · Motivation · Slides 1–4
 
-Hi everyone. My project is called ∅ne, pronounced “One.” It keeps a coding agent on my laptop while the code runs on a remote machine.
+Hi, everyone. ∅ne, pronounced “One,” started with my setup. I use Windows 11 with WSL and Docker, and I connect to a server over SSH.
 
-I used to install the agent CLI directly on a server or virtual machine. That was easy when the CLI was small. As these tools grew, setup became more work. On a shared machine, each person might use a different agent, with their own credentials and network settings. And every new session adds more logs to the same disk.
+At first, I installed the agent in each environment. I had to set up tools, API credentials, and network access every time. The installs and logs took up space too.
 
-So I moved the agent back to my laptop. The gateway diagram shows the motivation. I could configure the agent once and send commands to different targets over SSH or Docker. That worked for one-off commands.
+The gateway pattern gave me an idea. Keep the agent on Windows and configure it once. It could send commands to all three targets. That worked until the next call needed what the previous one had loaded.
 
-## 0:50–1:55 · Design
+## 0:45–1:45 · Design · Slides 5–9
 
-I ran into two problems. First, getting the script to the target adds work. With PowerShell and Docker, the local shell parses the command, Docker encodes the arguments as JSON, and Bash parses the script in the container.
+Take a Docker command from my Windows machine. PowerShell parses it, Docker serializes the arguments, and Bash finally runs the script. Wrapping the command for each layer adds work. One misplaced quote can stop it from running.
 
-Second, a fresh Python process loses the objects from the previous call. Imagine loading a large sales view from a database. I ask which region sold the most, then which products sold best in that region. With a fresh process, I have to reload the data or read back a saved intermediate result.
+Then there’s the next call. Say I ask for the top region in a large sales table, then for its best-selling products. If the second command starts a new Python process, the agent has to load the table again or read a saved result.
 
-With a persistent Python REPL, the agent can load the sales data into a DataFrame once, then reuse it for both questions. Code Mode lets the agent send a block of code that filters, groups, and ranks the data on the target. Only the summary comes back.
+That’s the idea behind ∅ne. Codex sends code through MCP, and a small worker on the SSH server keeps Bash or Python running. The next Code Mode call can use the same DataFrame, even after an SSH reconnect. Node.js in the diagram shows where another runtime could fit.
 
-In ∅ne, Codex talks to the local session manager over MCP. A small worker on the target keeps Bash and Python sessions alive across SSH reconnects.
+## 1:45–2:20 · Experiment 1 · Slides 10–12
 
-## 1:55–2:30 · Experiment 1 · Disk and memory
+With the agent set up locally, how much still needs to go on the target? On the same Alpine base, the standalone Codex bundle adds about 478 MiB. The ∅ne worker adds about 9 MiB.
 
-The first experiment measures what each target needs. On the same Alpine base, the full standalone Codex bundle added about **478 MiB**. The ∅ne worker added about **9 MiB**.
+The second chart shows memory at a checkpoint with the same Python workload. The Codex target used about 153 MiB. The worker target used about 22 MiB. The local agent runs outside that measurement.
 
-With the same Python workload, memory on the target went from about **153 MiB to 22 MiB**. That uses proportional set size, which splits the cost of shared memory across processes. The Codex client stayed on the laptop.
+## 2:20–3:05 · Experiment 2 · Slide 13
 
-## 2:30–3:20 · Experiment 2 · Command tokens
+I wanted to see whether keeping Python alive helped as requirements changed. At each checkpoint, the agent got one new requirement, and the grader reran the earlier tests. Both setups could save files.
 
-Next, I gave the agent one new requirement at a time and reran the earlier tests at each checkpoint. Both setups could save files. One started fresh Python over a reused SSH connection, and the other kept the interpreter alive.
+Below zero on the chart means fewer submitted command tokens than fresh Python over SSH. Across four tasks and their first eight checkpoints, both setups passed all 64 checkpoint evaluations. The persistent session used 10.2 percent fewer command tokens overall. The report covers the full 16-checkpoint Inventory run.
 
-Across the first three tasks, both setups passed every checkpoint. The persistent REPL used **4 percent fewer command tokens**.
+## 3:05–3:45 · Experiment 3 · Slide 14
 
-Inventory was the longest task, with **16 checkpoints and 96 remote calls**. It’s the curve that extends to the right. The REPL used **6.7 percent fewer command tokens** across the two pairs combined. One pair used fewer and the other used more. Both setups also missed some checkpoints.
+The last experiment goes back to that PowerShell and Docker command from my setup. The benchmark reproduced that path on Linux, ran the same Bash script through each path, and measured ∅ne through a local socket.
 
-## 3:20–4:10 · Experiment 3 · Script transport and launch
+Compare the two warm rows. The first Bash statement ran after 50 milliseconds with PowerShell and Docker, and after about 2.3 milliseconds with ∅ne. Throughput went from about 19 to 398 completed commands per second in that test.
 
-The last experiment follows the script into Docker. For the same script, sending it through standard input shrank the JSON request from **1,609 bytes to 169 bytes**. The script bytes still crossed the connection through standard input.
+## 3:45–4:10 · Conclusion · Slides 15–16
 
-I also measured the time until the first Bash statement ran. On one Linux host, warm PowerShell plus Docker took a median of **50 milliseconds**, and the warm ∅ne worker took about **2.3 milliseconds**. That measurement used a local worker socket. A remote connection would add network time.
+That’s the setup I wanted. One agent on Windows, a small worker on the server, and a session that stays alive between commands. The pilots showed a smaller target footprint, faster local dispatch, and fewer command tokens in the first eight checkpoints. Thank you.
 
-## 4:10–4:30 · Conclusion
-
-∅ne keeps the agent on the laptop and lets a small remote worker keep Bash and Python sessions alive. That lets later calls reuse data already in memory. In these experiments, the biggest gains were in disk and memory on the target. The command-token savings varied by task. Thank you.
+*Slide 17 provides related work and references for discussion.*

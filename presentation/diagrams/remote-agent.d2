@@ -1,45 +1,45 @@
 direction: right
-user: "User" {class: control}
-ssh: "SSH host" {
-  class: boundary
-  icon: https://deck-icons.invalid/linux.svg
-  agent: "Full agent" {
-    class: target
-    width: 200
-    height: 70
-    icon: https://deck-icons.invalid/codex.svg
-    icon.near: center-left
-    label.near: center-center
+vars: {
+  agent-options: {
+    class: boundary
+    grid-rows: 1
+    grid-gap: 6
+    agents: agents {class: target; width: 100; height: 42}
+    ...${agent-icons}
+    grok: "" {class: agent-icon; icon: https://deck-icons.invalid/grok.svg}
+    nanobot: "" {class: agent-icon; icon: https://deck-icons.invalid/nanobot.svg}
   }
 }
-docker: "Docker container" {
-  class: boundary
-  icon: https://deck-icons.invalid/docker.svg
-  agent: "Full agent" {
-    class: target
-    width: 200
-    height: 70
-    icon: https://deck-icons.invalid/codex.svg
-    icon.near: center-left
-    label.near: center-center
+windows: "Windows host" {
+  class: zone
+  user: User {class: control; height: 88}
+  local: "" {
+    ...${agent-options}
+    class: control
+    width: 490
+    height: 88
+  }
+  user -> local {class: transport}
+}
+targets: "Execution targets" {
+  class: zone
+  ssh: "Remote server" {
+    ...${agent-options}
+    icon: https://deck-icons.invalid/ubuntu.svg
+  }
+  docker: "Docker container" {
+    ...${agent-options}
+    icon: https://deck-icons.invalid/docker.svg
+  }
+  wsl: "WSL environment" {
+    ...${agent-options}
+    icon: https://deck-icons.invalid/wsl.svg
   }
 }
-wsl: "WSL environment" {
-  class: boundary
-  icon: https://deck-icons.invalid/wsl.svg
-  agent: "Full agent" {
-    class: target
-    width: 200
-    height: 70
-    icon: https://deck-icons.invalid/codex.svg
-    icon.near: center-left
-    label.near: center-center
-  }
-}
-api: "Model API" {class: control}
-user -> ssh.agent {class: transport}
-user -> docker.agent {class: transport}
-user -> wsl.agent {class: transport}
-ssh.agent -> api {class: transport; style.stroke-dash: 4}
-docker.agent -> api {class: transport; style.stroke-dash: 4}
-wsl.agent -> api {class: transport; style.stroke-dash: 4}
+api: "Model API" {class: control; width: 188}
+windows -> targets.ssh: ssh {class: transport}
+windows -> targets.docker: docker exec {class: transport}
+windows -> targets.wsl: wsl --exec {class: transport}
+targets.ssh -> api {class: transport}
+targets.docker -> api {class: transport}
+targets.wsl -> api {class: transport}

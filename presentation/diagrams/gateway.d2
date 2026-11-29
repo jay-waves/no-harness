@@ -1,62 +1,118 @@
-direction: right
-robot: "Robot rover" {
-  class: edge-device
-  icon: https://deck-icons.invalid/rover.svg
+grid-columns: 3
+grid-gap: 160
+classes.icon-label: {
+  width: 305
+  height: 70
+  icon.near: center-left
+  label.near: center-center
 }
-phone: "Android phone" {
-  class: edge-device
-  icon: https://deck-icons.invalid/android-phone.svg
+
+inputs: "" {
+  style.stroke-width: 0
+  style.fill: transparent
+  devices: "N × Devices" {
+    class: zone
+    grid-columns: 1
+    grid-gap: 10
+    board: "Dev board" {
+      class: [gateway-device; icon-label]
+      icon: https://deck-icons.invalid/dev-board.svg
+    }
+    phone: Phone {
+      class: [gateway-device; icon-label]
+      icon: https://deck-icons.invalid/android.svg
+    }
+    arduino: "Arduino" {
+      class: [gateway-device; icon-label]
+      icon: https://deck-icons.invalid/arduino.svg
+    }
+    pi: "Raspberry Pi" {
+      class: [gateway-device; icon-label]
+      icon: https://deck-icons.invalid/raspberry-pi.svg
+    }
+  }
 }
-arduino: "Arduino" {
-  class: edge-device
-  icon: https://deck-icons.invalid/arduino.svg
-}
-pi: "Raspberry Pi" {
-  class: edge-device
-  icon: https://deck-icons.invalid/raspberry-pi.svg
-}
-gateway: Unified gateway {
-  class: control
+
+core: "" {
   grid-columns: 1
-  grid-gap: 10
-  proxy: Network proxy {
-    class: target
-    width: 260
-    height: 54
-    icon: https://deck-icons.invalid/clash-verge.png
-    icon.near: center-left
-    label.near: center-center
+  grid-gap: 46
+  style.stroke-width: 0
+  style.fill: transparent
+
+  # Align the gateway with the middle of the four device rows.
+  top-space: "" {height: 72; style.opacity: 0}
+
+  gateway: "Unified gateway" {
+    class: [hub; group-title]
+    grid-columns: 1
+    grid-gap: 14
+    proxy: "Network proxy" {
+      class: [control; icon-label]
+      icon: https://deck-icons.invalid/clash-verge.png
+    }
+    llm: "LLM gateway" {class: [control; icon-label]}
   }
-  llm: LLM gateway {class: target}
-  logs: Logs {class: target}
+
+  logs: "Logs · Config · Auth" {
+    shape: image
+    width: 112
+    height: 76
+    style.font-size: 25
+    icon: https://deck-icons.invalid/log-database.svg
+  }
+  gateway -> logs {class: transport}
 }
-providers: "LLM providers" {
-  class: boundary
-  grid-columns: 2
-  grid-gap: 10
-  codex: Codex {
-    class: target
-    icon: https://deck-icons.invalid/codex.svg
+
+classes.provider-row: {
+  width: 305
+  height: 39
+  style: {fill: transparent; stroke-width: 0; font-size: 26}
+}
+
+upstream: "" {
+  grid-columns: 1
+  grid-gap: 14
+  style.stroke-width: 0
+  style.fill: transparent
+  proxies: "M × VPN Providers" {
+    class: zone
+    grid-columns: 1
+    grid-gap: 4
+    bright-data: "Bright Data" {class: provider-row}
+    oxylabs: Oxylabs {class: provider-row}
+    iproyal: IPRoyal {class: provider-row}
   }
-  claude: Claude Code {
-    class: target
-    icon: https://deck-icons.invalid/claude-code.png
-  }
-  qwen: Qwen {
-    class: target
-    icon: https://deck-icons.invalid/qwen.svg
-  }
-  deepseek: DeepSeek {
-    class: target
-    icon: https://deck-icons.invalid/deepseek.png
-  }
-  gemini: Gemini {
-    class: target
-    icon: https://deck-icons.invalid/gemini.svg
+
+  providers: "M × LLM Providers" {
+    class: zone
+    grid-columns: 1
+    grid-gap: 5
+    codex: Codex {
+      class: [icon-label; provider-row]
+      icon: https://deck-icons.invalid/codex.svg
+    }
+    claude: "Claude Code" {
+      class: [icon-label; provider-row]
+      icon: https://deck-icons.invalid/claude-spark.svg
+    }
+    qwen: Qwen {
+      class: [icon-label; provider-row]
+      icon: https://deck-icons.invalid/qwen.svg
+    }
+    deepseek: DeepSeek {
+      class: [icon-label; provider-row]
+      icon: https://deck-icons.invalid/deepseek.png
+    }
+    gemini: Gemini {
+      class: [icon-label; provider-row]
+      icon: https://deck-icons.invalid/gemini.svg
+    }
   }
 }
-robot -> gateway {class: transport}
-phone -> gateway {class: transport}
-arduino -> gateway {class: transport}
-pi -> gateway {class: transport}
-gateway -> providers: M provider APIs {class: transport}
+
+inputs.devices.board -> core.gateway {class: transport; style.stroke-width: 2}
+inputs.devices.phone -> core.gateway {class: transport; style.stroke-width: 2}
+inputs.devices.arduino -> core.gateway {class: transport; style.stroke-width: 2}
+inputs.devices.pi -> core.gateway {class: transport; style.stroke-width: 2}
+core.gateway.proxy -> upstream.proxies {class: transport; style.stroke-width: 2}
+core.gateway.llm -> upstream.providers {class: transport; style.stroke-width: 2}

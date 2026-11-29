@@ -1,21 +1,44 @@
 classes: {
-  edge-device: {
-    width: 250
-    height: 60
-    style: {fill: "#ffffff"; stroke: "#@teal"; stroke-width: 1; border-radius: 6; font-size: 21}
-    icon.near: center-left
-    label.near: center-center
-  }
   boundary: {
-    style: {fill: "#ffffff"; stroke: "#@grey"; stroke-width: 1; font-color: "#@indigo"; font-size: 21}
+    style: {fill: "#@grey/19"; stroke: "#@text/68"; stroke-width: 2; font-color: "#@wine"; font-size: 27; italic: true; bold: false}
+  }
+  zone: {
+    style: {fill: transparent; stroke: "#@text/44"; stroke-width: 2; font-color: "#@wine"; font-size: 28; italic: true; bold: true}
   }
   control: {
-    style: {fill: "#ffffff"; stroke: "#@indigo"; stroke-width: 2; border-radius: 6; font-color: "#@indigo"; font-size: 21}
+    style: {fill: transparent; stroke: "#@text"; stroke-width: 2; font-color: "#@indigo"; font-size: 27}
   }
+  gateway-device: {
+    style: {fill: "#@grey/19"; stroke: "#@text/44"; stroke-width: 1; font-color: "#@text"; font-size: 27}
+  }
+  hub: {
+    style: {fill: "#@indigo/8"; stroke: "#@indigo"; stroke-width: 2; font-color: "#@wine"; font-size: 29; italic: true; bold: false}
+  }
+  group-title: {style.bold: true}
   target: {
-    style: {fill: "#ffffff"; stroke: "#@teal"; stroke-width: 2; border-radius: 6; font-color: "#202020"; font-size: 20}
+    style: {fill: transparent; stroke-width: 0; font-size: 26}
   }
   transport: {
-    style: {stroke: "#@indigo"; stroke-width: 2; font-color: "#@indigo"; font-size: 22}
+    style: {stroke: "#@text"; stroke-width: 3; font-color: "#@indigo"; font-size: 25; italic: true}
+  }
+}
+
+classes.agent-icon: {
+  shape: image
+  width: 46
+  height: 46
+}
+vars: {
+  agent-icons: {
+    codex: "" {class: agent-icon; icon: https://deck-icons.invalid/codex.svg}
+    claude-code: "" {class: agent-icon; icon: https://deck-icons.invalid/claude-spark.svg}
+    deepseek: "" {class: agent-icon; icon: https://deck-icons.invalid/deepseek.png}
+    opencode: "" {class: agent-icon; icon: https://deck-icons.invalid/opencode.svg}
+  }
+  local-agents: {
+    class: control
+    grid-rows: 1
+    grid-gap: 8
+    ...${agent-icons}
   }
 }

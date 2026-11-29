@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import katex from 'katex'
 import { viteSingleFile } from 'vite-plugin-singlefile'
-import { D2 } from '@d2lang/d2'
+import { D2, type Diagram, type Point } from '@d2lang/d2'
 
 const asset = (name: string) => fileURLToPath(new URL(`./assets/${name}`, import.meta.url))
 const diagramTheme = fileURLToPath(new URL('./diagrams/theme.d2', import.meta.url))
@@ -13,6 +13,37 @@ const palettePath = fileURLToPath(new URL('./styles/index.css', import.meta.url)
 function iconData(name: string): string {
   const type = name.endsWith('.svg') ? 'image/svg+xml' : 'image/png'
   return `data:${type};base64,${readFileSync(asset(name)).toString('base64')}`
+}
+
+// D2 grids lay out the three columns, but route their cross-column arrows diagonally.
+function routeGatewayConnections(diagram: Diagram) {
+  const shapes = new Map(diagram.shapes.map(shape => [shape.id, shape]))
+  for (const connection of diagram.connections) {
+    const source = shapes.get(connection.src)
+    const target = shapes.get(connection.dst)
+    if (!source || !target || source.pos.x + source.width >= target.pos.x) continue
+
+    const start = { x: source.pos.x + source.width, y: source.pos.y + source.height / 2 }
+    const end = { x: target.pos.x, y: target.pos.y + target.height / 2 }
+    const joinsGateway = connection.dst === 'core.gateway'
+    if (joinsGateway) {
+      // Preserve the separate entry points assigned by D2 to the four device links.
+      const lastPoint: Point | undefined = connection.route.at(-1)
+      if (lastPoint) end.y = lastPoint.y
+    }
+
+    const gap = end.x - start.x
+    const offset = joinsGateway ? Math.min(gap / 4, Math.abs(start.y - end.y) * 0.4) : 0
+    const bendX = start.x + gap / 2 + offset
+    connection.route = [
+      start,
+      { x: bendX, y: start.y },
+      { x: bendX, y: end.y },
+      end,
+    ]
+    connection.isCurve = false
+    connection.borderRadius = 10
+  }
 }
 
 function renderDiagrams(): Plugin {
@@ -26,23 +57,31 @@ function renderDiagrams(): Plugin {
       this.addWatchFile(diagramTheme)
       this.addWatchFile(palettePath)
       const styles = readFileSync(palettePath, 'utf8')
-      const colors = Object.fromEntries([...styles.matchAll(/--tol-(\w+): (#\w+);/g)].map(([, name, color]) => [name, color]))
-      const theme = readFileSync(diagramTheme, 'utf8').replace(/#@(\w+)/g, (_, name: string) => {
-        if (!colors[name]) throw new Error(`Missing D2 palette color: ${name}`)
-        return colors[name]
+      const colors = Object.fromEntries([...styles.matchAll(/--(?:tol-|color-)(\w+): (#[\da-f]+);/gi)].map(([, name, color]) => [name, color]))
+      // A theme token such as #@teal/13 blends 13% teal into white.
+      const theme = readFileSync(diagramTheme, 'utf8').replace(/#@(\w+)(?:\/(\d+))?/g, (_, name: string, strength?: string) => {
+        const color = colors[name]
+        if (!color) throw new Error(`Missing D2 palette color: ${name}`)
+        if (!strength) return color
+        const mix = Number(strength) / 100
+        return '#' + [1, 3, 5].map(offset => {
+          const channel = Number.parseInt(color.slice(offset, offset + 2), 16)
+          return Math.round(255 + (channel - 255) * mix).toString(16).padStart(2, '0')
+        }).join('')
       })
       const renderer = new D2()
       try {
         const compiled = await renderer.compile(theme + '\n' + readFileSync(path, 'utf8'), {
           layout: 'elk', pad: 16, noXMLTag: true,
         })
+        if (path.endsWith('/gateway.d2')) routeGatewayConnections(compiled.diagram)
         const svg = (await renderer.render(compiled.diagram, compiled.renderOptions))
           .replace(/https:\/\/deck-icons\.invalid\/([\w-]+\.(?:svg|png))/g, (_, name: string) => {
             this.addWatchFile(asset(name))
             return iconData(name)
           })
           .replace(/@font-face\s*\{[^}]*\}/g, '')
-          .replace(/<svg\b[^>]*>/, tag => `${tag}<style>text { font-family: Georgia, "Times New Roman", serif !important; }</style>`)
+          .replace(/<svg\b[^>]*>/, tag => `${tag}<style>text { font-family: Georgia, "Times New Roman", serif !important; } .text-italic { font-style: italic; } .zone > text, .group-title > text { font-weight: 700; font-style: italic; }</style>`)
         return `export default ${JSON.stringify(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)}`
       } finally {
         await renderer.dispose()

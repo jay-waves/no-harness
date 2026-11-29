@@ -25,7 +25,10 @@
 }
 html, body, #root { height: 100%; margin: 0; background: var(--color-background); }
 .reveal { background: var(--color-background); color: var(--color-text); font-family: var(--font-presentation); font-size: 23px; line-height: 1.42; text-align: left; }
-.reveal .slides > section { box-sizing: border-box; padding: 28px 38px; height: 100%; text-align: left; border-top: 3px solid var(--color-primary); }
+.reveal :is(.slides, .pdf-page) > section { --slide-padding: 28px 38px; box-sizing: border-box; padding: var(--slide-padding); text-align: left; border-top: 3px solid var(--color-primary); }
+.reveal :is(.slides, .pdf-page) > section { height: 100%; }
+/* Reveal wraps printed slides and resets their padding. Reuse the screen inset. */
+html.reveal-print .reveal .slides section { padding: var(--slide-padding) !important; }
 .reveal h1 { color: var(--color-primary); font-size: 40px; font-weight: 400; letter-spacing: -.035em; }
 .reveal h2 { font-size: 28px; font-weight: 400; color: var(--color-primary); }
 .reveal h1, .reveal h2 { margin: 0 0 24px; line-height: 1.12; }
@@ -39,11 +42,11 @@ html, body, #root { height: 100%; margin: 0; background: var(--color-background)
 .reveal .takeaway { font-size: 22px; line-height: 1.4; border-left: 3px solid var(--color-accent); padding: 3px 0 3px 18px; margin-top: 24px; }
 .reveal .lead { font-size: 27px; line-height: 1.4; }
 .reveal table { width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.35; }
-.reveal th { color: var(--color-primary); font-weight: 700; border-bottom: 2px solid var(--color-primary); }
+.reveal th { color: var(--color-text); font-weight: 700; border-bottom: 2px solid var(--color-border); }
 .reveal th, .reveal td { padding: 13px 12px; text-align: left; vertical-align: top; }
 .reveal td { border-bottom: 1px solid var(--color-border); }
 .reveal td:first-child, .reveal th:first-child { padding-left: 0; }
-.reveal td:first-child { color: var(--color-primary); }
+.reveal table strong { color: var(--color-text); }
 .reveal .split { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; margin: 32px 0 24px; }
 .reveal .split > div + div { border-left: 1px solid var(--color-border); padding-left: 32px; }
 .reveal .split h2 { padding-top: 10px; border-top: 2px solid var(--color-accent); margin-bottom: 20px; }
@@ -54,19 +57,21 @@ html, body, #root { height: 100%; margin: 0; background: var(--color-background)
 .reveal .closing-lines p { font-size: 26px; margin: 25px 0; }
 .reveal .closing-lines span { color: var(--color-primary); font-size: 18px; margin-right: 20px; }
 /* A typographic cover, with no external fonts or decorative assets. */
-.reveal .slides > section:first-child { border-top-width: 10px; padding: 36px 54px; background: var(--color-primary); color: var(--color-on-primary); }
-.reveal .slides > section:first-child h1 { font-size: 94px; margin: 30px 0 16px; line-height: 1; }
-.reveal .slides > section:first-child h2 { font-size: 34px; line-height: 1.2; }
-.reveal .slides > section:first-child .caption { margin-top: 28px; font-size: 14px; }
+.reveal section.deck-cover { --slide-padding: 36px 54px; border-top-width: 10px; background: var(--color-primary); color: var(--color-on-primary); }
+.reveal .deck-cover h1 { font-size: 94px; margin: 30px 0 16px; line-height: 1; }
+.reveal .deck-cover h2 { font-size: 34px; line-height: 1.2; }
+.reveal .deck-cover .caption { margin-top: 28px; font-size: 14px; }
 .reveal .progress { color: var(--color-accent); height: 3px; }
-/* Mermaid diagram slides. */
-.reveal .slides > section:has(.diagram) { padding: 16px 28px; }
+/* D2 diagram slides. */
+.reveal section:has(.diagram) { --slide-padding: 16px 28px; }
 .reveal section:has(.diagram) h1 { margin-bottom: 8px; }
-.reveal section:has(.diagram) .caption { margin: 8px 0 0; }
+.diagram-layout { display: flex; flex-direction: column; height: 100%; }
+.reveal .diagram-layout > p:not(.eyebrow) { margin: 0 0 8px; }
 .diagram {
   display: block;
   width: 100%;
-  height: 388px;
+  min-height: 0;
+  flex: 1;
   object-fit: contain;
 }
 .brand-icon {
@@ -87,14 +92,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .deck-navigation { display: none; } }
 
-.reveal .slides > section:first-child :is(h1,h2,.eyebrow) { color: var(--color-on-primary); }
+.reveal .deck-cover :is(h1,h2,.eyebrow) { color: var(--color-on-primary); }
 
 /* KaTeX owns math fonts and metrics; prose retains Georgia. */
 .reveal .equation .katex { font-size: 1em; }
 .reveal .equation .katex-display { margin: 0; text-align: left; }
 .reveal .equation .katex-display > .katex { text-align: left; }
 
-.memory-comparison .takeaway { margin: 0 0 18px; }
 .memory-footprint {
   display: block;
   width: 100%;
@@ -105,9 +109,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); 
 .memory-leader { fill: none; stroke: var(--color-primary); stroke-width: 1; }
 .memory-value { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.reveal .slides > section:has(.chapter-title) {
-  padding-top: 216px;
-  padding-inline: 54px;
+.reveal section:has(.chapter-title) {
+  --slide-padding: 216px 54px 28px;
   background: var(--color-primary);
   border-top-width: 10px;
 }
@@ -120,7 +123,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); 
 
 .codex-bundle {
   width: 100%;
-  height: 364px;
+  display: block;
   fill: var(--color-text);
   font: 20px var(--font-presentation);
 }
@@ -131,13 +134,26 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); 
 
 .command-comparison { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
 .reveal .command-comparison table { width: 100%; margin: 0; }
-.reveal .command-comparison :is(td, th) { padding: 4px 8px; font-size: 18px; }
+.reveal .command-comparison :is(td, th) { padding: 8px; font-size: 18px; }
 .reveal .command-comparison :is(td, th):nth-child(n+2) { text-align: right; }
 .command-comparison svg { width: 100%; font: 15px var(--font-presentation); }
 .evolution-comparison { grid-template-columns: 3fr 5fr; }
-.evolution-comparison svg { display: block; max-height: 262px; }
+.evolution-comparison svg { display: block; }
 .task-swatch { display: inline-block; width: 12px; height: 3px; margin-right: 8px; vertical-align: middle; }
-.reveal .slides > section:has(.command-comparison) { padding: 20px 34px; }
-.reveal section:has(.command-comparison) h1 { font-size: 36px; margin-bottom: 12px; }
+.reveal section.chart-slide { --slide-padding: 20px 34px; }
+.chart-layout { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; }
+.reveal .chart-layout h1 { font-size: 36px; margin: 0 0 12px; }
+.reveal .chart-layout > p { margin: 0; }
+.chart-content { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
 
 .reveal section:has(table .brand-icon) :is(td, th) { padding-block: 5px; }
+
+.launch-context code { white-space: nowrap; }
+.reveal section:has(.launch-context) table { margin-top: 30px; font-size: 18px; }
+.reveal section:has(.launch-context) :is(th, td) { padding-block: 16px; padding-inline: 8px; }
+.reveal section:has(.launch-context) :is(th, td):first-child { width: 42%; padding-left: 0; }
+.reveal section:has(.launch-context) :is(th, td):not(:first-child) { white-space: nowrap; }
+
+.reveal .references-heading { margin: 16px 0 8px; }
+.reveal section:has(.references-heading) ul { margin: 8px 0 0; font-size: 18px; }
+.reveal section:has(.references-heading) li { margin: 5px 0; }

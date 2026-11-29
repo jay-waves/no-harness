@@ -4,21 +4,22 @@ import baselineTrials from '../../experiments/results/evolution.json?checkpoint-
 import inventoryTrials from '../../experiments/results/inventory-evolution.json?checkpoint-tokens'
 
 const trials = [...baselineTrials, ...inventoryTrials]
+const checkpointCount = 8
 const labels = [
   { id: 'ledger', name: 'Ledger', color: 'var(--tol-indigo)' },
   { id: 'configuration', name: 'Configuration', color: 'var(--tol-teal)' },
   { id: 'telemetry', name: 'Telemetry', color: 'var(--tol-rose)' },
-  { id: 'inventory', name: 'Inventory', color: 'var(--tol-olive)' },
+  { id: 'inventory', name: 'Inventory', color: 'color-mix(in oklab, var(--tol-indigo) 45%, var(--tol-cyan))' },
 ]
 const total = (tokens: number[]) => tokens.reduce((sum, count) => sum + count, 0)
 const tasks = labels.map(({ id, ...label }) => {
   const sshRuns = trials.filter(trial => trial.task === id && trial.mode === 'ssh')
   const pairs = sshRuns.map(ssh => {
     const repl = trials.find(trial => trial.task === id && trial.mode === 'one' && trial.pair === ssh.pair)
-    if (!repl || repl.tokens.length !== ssh.tokens.length) {
+    if (!repl || repl.tokens.length !== ssh.tokens.length || ssh.tokens.length < checkpointCount) {
       throw new Error(`Missing matching checkpoint data for ${id}, pair ${ssh.pair}`)
     }
-    return { number: ssh.pair, ssh: ssh.tokens, repl: repl.tokens }
+    return { number: ssh.pair, ssh: ssh.tokens.slice(0, checkpointCount), repl: repl.tokens.slice(0, checkpointCount) }
   })
   const points = pairs[0].ssh.map((_, index) => {
     const changes = pairs.map(({ ssh, repl }) =>
@@ -43,7 +44,6 @@ const tasks = labels.map(({ id, ...label }) => {
     repl: total(pairs.map(pair => total(pair.repl))),
   }
 })
-const checkpointCount = Math.max(...tasks.map(task => task.points.length))
 const checkpoints = Array.from({ length: checkpointCount }, (_, index) => index + 1)
 const count = new Intl.NumberFormat('en-US')
 
@@ -68,7 +68,7 @@ function TokenPlot() {
         strokeDasharray={tick === 0 ? '4 4' : undefined} />
       <text x={left - 8} y={y(tick)} dy=".33em" textAnchor="end">{tick > 0 ? '+' : ''}{tick}%</text>
     </g>)}
-    {checkpoints.filter(checkpoint => checkpointCount <= 8 || checkpoint === 1 || checkpoint % 2 === 0).map(checkpoint =>
+    {checkpoints.map(checkpoint =>
       <text key={checkpoint} x={x(checkpoint)} y={bottom + 20} textAnchor="middle">{checkpoint}</text>,
     )}
     <defs>
@@ -108,26 +108,23 @@ function TokenPlot() {
 }
 
 export function EvolutionTokens() {
-  return <>
-    <p>Inventory took 96 remote actions across two paired 16-checkpoint runs.</p>
-    <div className="command-comparison evolution-comparison">
-      <table aria-label="Total submitted Python tokens by task">
-        <thead><tr><th>Task</th><th>SSH</th><th>REPL</th></tr></thead>
-        <tbody>
-          {tasks.map(task => <tr key={task.name}>
-            <td><span className="task-swatch" style={{ backgroundColor: task.color }} />{task.name}</td>
-            <td>{count.format(task.ssh)}</td>
-            <td>{count.format(task.repl)}</td>
-          </tr>)}
-          <tr><th scope="row">Total</th><th>{count.format(total(tasks.map(task => task.ssh)))}</th>
-            <th>{count.format(total(tasks.map(task => task.repl)))}</th></tr>
-        </tbody>
-      </table>
-      <svg viewBox="0 0 510 303" role="img" aria-label="Percentage change in cumulative REPL tokens versus SSH at each checkpoint. Solid lines show means, dashed lines show individual runs, and shading spans the observed range. Values above plus 20 percent are clipped and labeled.">
-        <text x={left} y="18">Cumulative token change vs. SSH</text>
-        <TokenPlot />
-        <text x="277" y="298" textAnchor="middle">Checkpoint</text>
-      </svg>
-    </div>
-  </>
+  return <div className="command-comparison evolution-comparison">
+    <table aria-label="Total submitted Python tokens by task">
+      <thead><tr><th>Task</th><th>SSH</th><th>REPL</th></tr></thead>
+      <tbody>
+        {tasks.map(task => <tr key={task.name}>
+          <td><span className="task-swatch" style={{ backgroundColor: task.color }} />{task.name}</td>
+          <td>{count.format(task.ssh)}</td>
+          <td>{count.format(task.repl)}</td>
+        </tr>)}
+        <tr><th scope="row">Total</th><th>{count.format(total(tasks.map(task => task.ssh)))}</th>
+          <th>{count.format(total(tasks.map(task => task.repl)))}</th></tr>
+      </tbody>
+    </table>
+    <svg viewBox="0 0 510 303" role="img" aria-label="Percentage change in cumulative REPL tokens versus SSH at each checkpoint. Solid lines show means, dashed lines show individual runs, and shading spans the observed range. Values above plus 20 percent are clipped and labeled.">
+      <text x={left} y="18">Cumulative token change vs. SSH</text>
+      <TokenPlot />
+      <text x="277" y="298" textAnchor="middle">Checkpoint</text>
+    </svg>
+  </div>
 }

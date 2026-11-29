@@ -1,78 +1,79 @@
 direction: right
-user: User {class: control}
-agent: "Local agent\nShared context" {
-  class: control
-  icon: https://deck-icons.invalid/codex.svg
+classes.command: {
+  width: 350
+  height: 68
+  icon.near: center-left
+  label.near: center-right
+  style.font-size: 32
 }
-launcher: "PowerShell\nlauncher" {
-  class: control
-  icon: https://deck-icons.invalid/powershell.svg
+windows: "Windows host" {
+  class: zone
+  user: User {class: control; style.font-size: 32}
+  agent: "agents\nShared context" {
+    ...${local-agents}
+    width: 260
+    style.font-size: 32
+  }
+  launcher: "PowerShell\nlauncher" {
+    class: control
+    grid-rows: 1
+    width: 260
+    style.font-size: 32
+    powershell: "" {
+      shape: image
+      width: 84
+      height: 74
+      icon: https://deck-icons.invalid/powershell.svg
+    }
+  }
+  user -> agent {class: transport; style.font-size: 30}
+  agent -> launcher {class: transport; style.font-size: 30}
 }
-ssh: "SSH host" {
-  class: boundary
-  icon: https://deck-icons.invalid/linux.svg
-  first: "Python command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/python.svg
-    icon.near: center-left
-    label.near: center-right
+targets: "Execution targets" {
+  class: zone
+  ssh: "Remote server" {
+    class: boundary
+    style.font-size: 30
+    icon: https://deck-icons.invalid/ubuntu.svg
+    first: "Python command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/python.svg
+    }
+    second: "Python command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/python.svg
+    }
+    first -> second {class: transport; style.font-size: 30}
   }
-  second: "Python command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/python.svg
-    icon.near: center-left
-    label.near: center-right
+  docker: "Docker container" {
+    class: boundary
+    style.font-size: 30
+    icon: https://deck-icons.invalid/docker.svg
+    first: "Node.js command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/nodejs.svg
+    }
+    second: "Node.js command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/nodejs.svg
+    }
+    first -> second {class: transport; style.font-size: 30}
   }
-  first -> second {class: transport}
+  wsl: "WSL environment" {
+    class: boundary
+    style.font-size: 30
+    icon: https://deck-icons.invalid/wsl.svg
+    first: "Shell command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/bash.svg
+    }
+    second: "Shell command\nNew process" {
+      class: [target; command]
+      icon: https://deck-icons.invalid/bash.svg
+    }
+    first -> second {class: transport; style.font-size: 30}
+  }
 }
-docker: "Docker container" {
-  class: boundary
-  icon: https://deck-icons.invalid/docker.svg
-  first: "Node.js command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/nodejs.svg
-    icon.near: center-left
-    label.near: center-right
-  }
-  second: "Node.js command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/nodejs.svg
-    icon.near: center-left
-    label.near: center-right
-  }
-  first -> second {class: transport}
-}
-wsl: "WSL environment" {
-  class: boundary
-  icon: https://deck-icons.invalid/wsl.svg
-  first: "Shell command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/bash.svg
-    icon.near: center-left
-    label.near: center-right
-  }
-  second: "Shell command\nNew process" {
-    class: target
-    width: 255
-    height: 64
-    icon: https://deck-icons.invalid/bash.svg
-    icon.near: center-left
-    label.near: center-right
-  }
-  first -> second {class: transport}
-}
-user -> agent {class: transport}
-agent -> launcher {class: transport}
-launcher -> ssh.first: ssh {class: transport}
-launcher -> docker.first: docker exec {class: transport}
-launcher -> wsl.first: wsl --exec {class: transport}
+windows.launcher -> targets.ssh.first: ssh {class: transport; style.font-size: 30}
+windows.launcher -> targets.docker.first: docker exec {class: transport; style.font-size: 30}
+windows.launcher -> targets.wsl.first: wsl --exec {class: transport; style.font-size: 30}
