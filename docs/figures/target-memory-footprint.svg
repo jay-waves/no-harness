@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 325" role="img" aria-label="Codex CLI target, 156,328 KiB total. File-backed Codex pages: 116,825 KiB. Anonymous Codex pages: 29,164 KiB. Python: 10,039 KiB. libc: 300 KiB. ∅ne worker target, 22,733 KiB total. ∅ne bridge: 4,927 KiB. ∅ne worker: 6,421 KiB. Python: 11,085 KiB. libc: 300 KiB." fill="rgb(32, 32, 32)" width="960" height="325">
+<title>Codex CLI target, 156,328 KiB total. File-backed Codex pages: 116,825 KiB. Anonymous Codex pages: 29,164 KiB. Python: 10,039 KiB. libc: 300 KiB. ∅ne worker target, 22,733 KiB total. ∅ne bridge: 4,927 KiB. ∅ne worker: 6,421 KiB. Python: 11,085 KiB. libc: 300 KiB.</title>
+<rect width="100%" height="100%" fill="white"/>
+<line x1="294" x2="666" y1="307" y2="307" fill="rgb(32, 32, 32)" stroke="rgb(221, 221, 221)" stroke-width="1px"/>
+<g fill="rgb(32, 32, 32)">
+<text x="388" y="20" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">Codex CLI target</text>
+<text x="388" y="43" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">156,328 KiB</text>
+<g fill="rgb(32, 32, 32)">
+<rect x="332" y="63" width="112" height="182.342894427102" fill="rgb(51, 34, 136)"/>
+<polyline points="332,154.171447213551 322,154.171447213551 294,110 285,110" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="285" cy="110" r="3" fill="rgb(51, 34, 136)"/>
+<text x="273" y="106" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">File-backed Codex pages</text>
+<text x="273" y="126" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">116,825 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="332" y="245.342894427102" width="112" height="45.519778926359955" fill="rgb(170, 68, 153)"/>
+<polyline points="332,268.102783890282 322,268.102783890282 294,160 285,160" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="285" cy="160" r="3" fill="rgb(170, 68, 153)"/>
+<text x="273" y="156" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">Anonymous Codex pages</text>
+<text x="273" y="176" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">29,164 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="332" y="290.86267335346196" width="112" height="15.669080395066782" fill="rgb(68, 170, 153)"/>
+<polyline points="332,298.69721355099534 322,298.69721355099534 294,210 285,210" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="285" cy="210" r="3" fill="rgb(68, 170, 153)"/>
+<text x="273" y="206" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">Python</text>
+<text x="273" y="226" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">10,039 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="332" y="306.53175374852873" width="112" height="0.46824625147126553" fill="rgb(221, 204, 119)"/>
+<polyline points="332,306.76587687426434 322,306.76587687426434 294,260 285,260" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="285" cy="260" r="3" fill="rgb(221, 204, 119)"/>
+<text x="273" y="256" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">libc</text>
+<text x="273" y="276" text-anchor="end" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">300 KiB</text>
+</g>
+</g>
+<g fill="rgb(32, 32, 32)">
+<text x="572" y="20" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">∅ne worker target</text>
+<text x="572" y="43" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">22,733 KiB</text>
+<g fill="rgb(32, 32, 32)">
+<rect x="516" y="271.51785988434574" width="112" height="7.690164269996418" fill="rgb(136, 34, 85)"/>
+<polyline points="628,275.36294201934396 638,275.36294201934396 666,131 675,131" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="675" cy="131" r="3" fill="rgb(136, 34, 85)"/>
+<text x="687" y="127" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">∅ne bridge</text>
+<text x="687" y="147" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">4,927 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="516" y="279.2080241543422" width="112" height="10.02203060232332" fill="rgb(204, 102, 119)"/>
+<polyline points="628,284.21903945550383 638,284.21903945550383 666,181 675,181" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="675" cy="181" r="3" fill="rgb(204, 102, 119)"/>
+<text x="687" y="177" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">∅ne worker</text>
+<text x="687" y="197" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">6,421 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="516" y="289.2300547566655" width="112" height="17.30169899186326" fill="rgb(68, 170, 153)"/>
+<polyline points="628,297.88090425259713 638,297.88090425259713 666,231 675,231" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="675" cy="231" r="3" fill="rgb(68, 170, 153)"/>
+<text x="687" y="227" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">Python</text>
+<text x="687" y="247" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">11,085 KiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="516" y="306.53175374852873" width="112" height="0.46824625147126553" fill="rgb(221, 204, 119)"/>
+<polyline points="628,306.76587687426434 638,306.76587687426434 666,281 675,281" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="675" cy="281" r="3" fill="rgb(221, 204, 119)"/>
+<text x="687" y="277" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="400">libc</text>
+<text x="687" y="297" text-anchor="start" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="18px" font-weight="700" font-variant-numeric="tabular-nums">300 KiB</text>
+</g>
+</g>
+</svg>

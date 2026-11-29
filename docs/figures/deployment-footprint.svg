@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 380" role="img" aria-label="Added disk footprint. Codex bundle, 478.09 MiB. ∅ne worker, 9.17 MiB. Both targets include a shared Alpine Linux layer of 49.77 MiB. Codex CLI executable: 284.49 MiB. Code Mode host: 66.87 MiB. Exec server: 71.06 MiB. Voice helper and resources: 38.29 MiB. Voice shared libraries: 11.72 MiB. Bundled ripgrep: 5.16 MiB. Bubblewrap and package metadata: 0.48 MiB" fill="rgb(32, 32, 32)" width="904" height="380">
+<title>Added disk footprint. Codex bundle, 478.09 MiB. ∅ne worker, 9.17 MiB. Both targets include a shared Alpine Linux layer of 49.77 MiB. Codex CLI executable: 284.49 MiB. Code Mode host: 66.87 MiB. Exec server: 71.06 MiB. Voice helper and resources: 38.29 MiB. Voice shared libraries: 11.72 MiB. Bundled ripgrep: 5.16 MiB. Bubblewrap and package metadata: 0.48 MiB</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="rgb(32, 32, 32)">
+<rect x="21" y="305" width="210" height="26.337973331248342" fill="rgb(221, 221, 221)"/>
+<text x="126" y="318.1689866656242" text-anchor="middle" dominant-baseline="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="15px" font-weight="700" font-variant-numeric="tabular-nums">Alpine Linux · 49.77 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="305" width="210" height="26.337973331248342" fill="rgb(221, 221, 221)"/>
+<text x="357" y="318.1689866656242" text-anchor="middle" dominant-baseline="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="15px" font-weight="700" font-variant-numeric="tabular-nums">Alpine Linux · 49.77 MiB</text>
+</g>
+<text x="126" y="243" text-anchor="middle" fill="rgb(51, 34, 136)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="31px" font-weight="700">9.17 MiB</text>
+<polyline points="126,255 126,300.1462202530975" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<rect x="21" y="300.1462202530975" width="210" height="4.853779746902498" fill="rgb(17, 119, 51)"/>
+<text x="126" y="358.33797333124835" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">∅ne worker</text>
+<text x="357" y="37" text-anchor="middle" fill="rgb(51, 34, 136)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="31px" font-weight="700">478.09 MiB</text>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="52" width="210" height="150.55041988113788" fill="rgb(51, 34, 136)"/>
+<polyline points="462,127.27520994056894 480,127.27520994056894 520,55 543,55" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="55" r="3.5" fill="rgb(51, 34, 136)"/>
+<text x="558" y="51" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Codex CLI executable</text>
+<text x="558" y="71" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">284.49 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="202.55041988113788" width="210" height="35.38906948643721" fill="rgb(170, 68, 153)"/>
+<polyline points="462,220.2449546243565 480,220.2449546243565 520,96 543,96" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="96" r="3.5" fill="rgb(170, 68, 153)"/>
+<text x="558" y="92" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Code Mode host</text>
+<text x="558" y="112" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">66.87 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="237.9394893675751" width="210" height="37.60672773058365" fill="rgb(68, 170, 153)"/>
+<polyline points="462,256.74285323286693 480,256.74285323286693 520,137 543,137" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="137" r="3.5" fill="rgb(68, 170, 153)"/>
+<text x="558" y="133" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Exec server</text>
+<text x="558" y="153" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">71.06 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="275.54621709815876" width="210" height="20.264464633242138" fill="rgb(204, 102, 119)"/>
+<polyline points="462,285.67844941477983 480,285.67844941477983 520,178 543,178" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="178" r="3.5" fill="rgb(204, 102, 119)"/>
+<text x="558" y="174" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Voice helper and resources</text>
+<text x="558" y="194" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">38.29 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="295.8106817314009" width="210" height="6.203080097140996" fill="rgb(221, 204, 119)"/>
+<polyline points="462,298.9122217799714 480,298.9122217799714 520,219 543,219" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="219" r="3.5" fill="rgb(221, 204, 119)"/>
+<text x="558" y="215" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Voice shared libraries</text>
+<text x="558" y="235" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">11.72 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="302.0137618285419" width="210" height="2.7297575320642293" fill="rgb(153, 153, 51)"/>
+<polyline points="462,303.378640594574 480,303.378640594574 520,260 543,260" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="260" r="3.5" fill="rgb(153, 153, 51)"/>
+<text x="558" y="256" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Bundled ripgrep</text>
+<text x="558" y="276" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">5.16 MiB</text>
+</g>
+<g fill="rgb(32, 32, 32)">
+<rect x="252" y="304.7435193606061" width="210" height="0.256480639393902" fill="rgb(221, 221, 221)"/>
+<polyline points="462,304.87175968030306 480,304.87175968030306 520,301 543,301" fill="none" stroke="rgb(51, 34, 136)" stroke-width="1px"/>
+<circle cx="543" cy="301" r="3.5" fill="rgb(221, 221, 221)"/>
+<text x="558" y="297" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Bubblewrap and package metadata</text>
+<text x="558" y="317" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="17px" font-weight="700" font-variant-numeric="tabular-nums">0.48 MiB</text>
+</g>
+<text x="357" y="358.33797333124835" text-anchor="middle" fill="rgb(32, 32, 32)" font-family="Georgia, &quot;Times New Roman&quot;, serif" font-size="20px" font-weight="400">Standalone Codex</text>
+</svg>
