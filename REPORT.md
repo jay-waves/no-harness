@@ -10,13 +10,27 @@ Group 38 · Yu, Jiawei · 3036809907
 
 ## Motivation and research question
 
-The project began with a Windows 11 controller, WSL, Docker, and a server reached over SSH. Installing a full agent in every environment repeats tool, credential, and network setup. Centralizing the agent on the controller lets it send commands to any target. With direct commands, each invocation can start a fresh interpreter even over a reused SSH connection. Follow-ups can load cached files to reconstruct objects from the previous interpreter.
+The project began with a Windows 11 controller, WSL, Docker, and a server reached over SSH. Installing a full agent in every environment repeats tool, credential, and network setup. Each agent also manages its own task context.
+
+![A Windows user connects to an SSH server, Docker container, and WSL environment. Each target runs its own agent with model access.](docs/figures/remote-agent-architecture.svg)
+
+*Figure 1. A full agent on every target. Each environment has its own tools, task context, and model access.*
+
+A shared gateway offered a model for centralizing that work. Several devices can use one place for network routing, model access, and credentials. For ∅ne, the controller plays a similar role by running one agent that sends work to multiple targets.
+
+![Several devices share a gateway for network and model access, with centralized logs, configuration, and credentials.](docs/figures/shared-gateway.svg)
+
+*Figure 2. The shared gateway pattern that motivated ∅ne. The gateway centralizes access and configuration for several devices.*
+
+Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
+
+With the agent centralized, direct commands can still start a fresh interpreter on each call, even over a reused SSH connection. Follow-ups can load cached files to reconstruct objects from the previous interpreter.
 
 ![Direct execution from a local agent through PowerShell to SSH, Docker, and WSL. Each command runs in a separate process.](docs/figures/direct-command-architecture.svg)
 
-*Figure 1. Direct execution centralizes the agent. In these examples, successive calls start separate processes on the target.*
+*Figure 3. Direct execution centralizes the agent. In these examples, successive calls start separate processes on the target.*
 
-∅ne asks how much software can stay off the target and when a live interpreter reduces the work of follow-up commands. The three designs differ in where the agent runs and where execution state lives.
+∅ne asks how much software can stay off the target and when a live interpreter reduces the work of follow-up commands. An SSH connection carries requests, while the interpreter holds the objects those requests create. Giving the interpreter its own lifetime lets the agent reconnect without losing those objects. The three designs differ in where the agent runs and where execution state lives.
 
 | Design | Agent location | What persists between commands |
 | --- | --- | --- |
@@ -26,15 +40,19 @@ The project began with a Windows 11 controller, WSL, Docker, and a server reache
 
 ## Implementation
 
-Codex calls the local ∅ne client over MCP. On the Linux SSH target, an SSH bridge relays requests to the worker over a private Unix socket. The worker owns the interpreter, so a new SSH connection can reattach while the worker is still alive.
+Codex keeps the conversation and model access on the controller. To run code, it asks the local ∅ne client over the Model Context Protocol (MCP) to open a Bash or Python session on a named SSH host. The client uses the controller's SSH configuration to reach the target. A per-user worker starts on first use. The SSH bridge forwards requests over a private Unix socket to that worker, which owns the interpreter independently of the SSH connection.
 
 ![A local agent calls the ∅ne session manager over MCP. The manager connects to an SSH server with a Python REPL, with Docker and WSL shown as extensions.](docs/figures/remote-repl-architecture.svg)
 
-*Figure 2. The architecture presented in the slides. The implemented SSH path supports Bash and Python. Docker, WSL, and the Node.js runtime illustrate extensions.*
+*Figure 4. The architecture presented in the slides. The implemented SSH path supports Bash and Python. Docker, WSL, and the Node.js runtime illustrate extensions.*
 
-Bash retains its working directory, variables, and functions. Python retains imports and live objects. A code submission gets an execution ID, and the client can read its stdout and stderr in bounded chunks, including after reconnecting to a live worker. An interpreter restart clears session state. [Open-source repository](https://github.com/jay-waves/no-harness) · [Session worker implementation](https://github.com/jay-waves/no-harness/blob/dc34262acbf074747c059bb70932afbbc23f5fbf/ssh-mcp/internal/mcp/sessions_linux.go)
+A session ID identifies the interpreter. Each submission receives a separate execution ID, and the worker runs one code block at a time in that session. Bash retains its working directory, variables, and functions. Python retains imports and live objects. For example, one Python call can load and join two tables. A follow-up can query the resulting object by name in the same session, leaving the intermediate rows on the target.
+
+The client reads stdout and stderr in bounded chunks. Each reply includes a cursor that tells the client where to resume reading. After an SSH disconnect, the client can list existing sessions and continue reading a known execution if the worker is still alive and the output is retained. The worker bounds output storage and can evict old executions. Restarting the worker clears both interpreter state and execution history. [Open-source repository](https://github.com/jay-waves/no-harness) · [Session worker implementation](https://github.com/jay-waves/no-harness/blob/dc34262acbf074747c059bb70932afbbc23f5fbf/ssh-mcp/internal/mcp/sessions_linux.go)
 
 ## Evaluation
+
+The first experiment measures target-side deployment and memory costs. The second tests how the agent's submitted code changes as requirements accumulate. The third measures local dispatch with a fixed script. Each uses a baseline chosen for that question.
 
 ### Experiment 1 · Deployment footprint and target memory
 
@@ -44,7 +62,7 @@ Both deployments use the same x86-64 Alpine 3.23 root filesystem with Python and
 
 ![Stacked deployment comparison showing 9.17 MiB for the ∅ne worker and 478.09 MiB for the standalone Codex bundle above the same 49.77 MiB Alpine base.](docs/figures/deployment-footprint.svg)
 
-*Figure 3. Added software per target. Both deployments share the same 49.77 MiB base. The standalone bundle includes the Codex executable, Code Mode host, exec server, and bundled helpers.*
+*Figure 5. Added software per target. Both deployments share the same 49.77 MiB base. The standalone bundle includes the Codex executable, Code Mode host, exec server, and bundled helpers.*
 
 The full bundle adds about 52 times as many bytes as the worker. The measured payloads exclude task outputs and session logs, and the bundle is the official distribution. Its main executable alone is 284.49 MiB. Both environments passed the fixed file, CSV, and SSH configuration checks, and both passed the C compilation check with the same toolchain installed.
 
@@ -54,7 +72,7 @@ Five fresh containers per configuration were sampled 250 ms after the workload c
 
 ![Stacked PSS comparison. Codex CLI target totals 156,328 KiB, including 116,825 KiB of file-backed Codex pages. ∅ne worker target totals 22,733 KiB.](docs/figures/target-memory-footprint.svg)
 
-*Figure 4. Target memory at one matched workload checkpoint. File-backed Codex pages account for about 87% of the difference.*
+*Figure 6. Target memory at one matched workload checkpoint. File-backed Codex pages account for about 87% of the difference.*
 
 This checkpoint measures the memory cost of where the agent runs. Interpreter persistence has a separate memory cost when it retains live data, as the repeated-query control below shows.
 
@@ -66,7 +84,7 @@ The agent receives one requirement per checkpoint and extends its own Python imp
 
 ![Submitted code tokens by task. SSH and the persistent REPL use 6,223 and 6,395 for Ledger, 8,345 and 7,800 for Configuration, 6,977 and 6,483 for Telemetry, and 9,304 and 7,033 for Inventory.](docs/figures/command-tokens-by-task.svg)
 
-*Figure 5. Submitted Python tokens over checkpoints 1–8, summed over two runs per task on each path. The offline count uses `o200k_base` and includes retries.*
+*Figure 7. Submitted Python tokens over checkpoints 1–8, summed over two runs per task on each path. The offline count uses `o200k_base` and includes retries.*
 
 Fresh Python used **30,849** submitted tokens and the persistent REPL used **27,711**, a **10.2%** reduction. Inventory contributed 2,271 of the 3,138 tokens saved. Ledger used 172 more tokens in the persistent session. Both paths passed **64/64** checkpoint visits in this window. [Ledger, Configuration, and Telemetry counts](https://github.com/jay-waves/no-harness/blob/dc34262acbf074747c059bb70932afbbc23f5fbf/experiments/results/evolution-checkpoint-tokens.json) · [Inventory counts and checks](https://github.com/jay-waves/no-harness/blob/dc34262acbf074747c059bb70932afbbc23f5fbf/experiments/results/inventory-evolution.json)
 
@@ -133,7 +151,7 @@ Codex v0.170.0 shipped an experimental exec-server for remote process and file o
 
 ## Measurement notes
 
-The presentation's introductory memory table uses external reports. The numbers for Claude Code, Codex, OpenCode, Grok Build, and DeepSeek Harness are mean process-tree RSS from scripted workloads measured on macOS. The Grok Build and OpenCode rows come from separate probe batches. The nanobot figure comes from a maintainer's profile of a v0.1.5.post2 gateway. Figure 4 reports the project's own Alpine PSS checkpoint. [7](#ref-7), [8](#ref-8)
+The presentation's introductory memory table uses external reports. The numbers for Claude Code, Codex, OpenCode, Grok Build, and DeepSeek Harness are mean process-tree RSS from scripted workloads measured on macOS. The Grok Build and OpenCode rows come from separate probe batches. The nanobot figure comes from a maintainer's profile of a v0.1.5.post2 gateway. Figure 6 reports the project's own Alpine PSS checkpoint. [7](#ref-7), [8](#ref-8)
 
 ## Appendix A. Deployment and memory
 
