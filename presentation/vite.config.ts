@@ -86,9 +86,27 @@ function prerenderMath(): Plugin {
   }
 }
 
+function checkpointTokens(): Plugin {
+  return {
+    name: 'checkpoint-tokens',
+    enforce: 'pre',
+    load(id) {
+      if (!id.endsWith('?checkpoint-tokens')) return
+      const path = id.split('?')[0]
+      this.addWatchFile(path)
+      const { trials } = JSON.parse(readFileSync(path, 'utf8')) as {
+        trials: { task: string; mode: string; pair: number; stages: { command_tokens: number }[] }[]
+      }
+      return `export default ${JSON.stringify(trials.map(({ task, mode, pair, stages }) => ({
+        task, mode, pair, tokens: stages.map(stage => stage.command_tokens),
+      })))}`
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => ({
   server: { fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] } },
   base: './',
-  plugins: [renderDiagrams(), prerenderMath(), react(), ...(mode === 'single' ? [viteSingleFile()] : [])],
+  plugins: [renderDiagrams(), prerenderMath(), checkpointTokens(), react(), ...(mode === 'single' ? [viteSingleFile()] : [])],
   build: { outDir: mode === 'single' ? 'dist-single' : 'dist' },
 }))

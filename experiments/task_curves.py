@@ -319,25 +319,27 @@ def plot_tasks(summary, kind):
 
 def plot_evolution(summary):
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4))
+    max_steps = max(len(trial["stages"]) for trial in summary["trials"])
+    steps = range(1, max_steps + 1)
     for mode, label, color, marker in (
         ("ssh", "Multiplexed SSH", "#345995", "o"),
         ("one", "Persistent REPL", "#28766F", "^"),
     ):
         trails = [trial["stages"] for trial in summary["trials"] if trial["mode"] == mode]
         cumulative = [list(accumulate(stage["command_tokens"] for stage in stages)) for stages in trails]
-        axes[0].plot(range(1, 9), [mean(group) for group in zip(*cumulative, strict=True)],
+        axes[0].plot(steps, [mean(group) for group in zip(*cumulative, strict=True)],
                      color=color, marker=marker, label=label)
-        axes[1].plot(range(1, 9), [sum(stage["success"] for stage in group)
+        axes[1].plot(steps, [sum(stage["success"] for stage in group)
                                  for group in zip(*trails, strict=True)],
                      color=color, marker=marker, label=label)
     for ax, title, ylabel in zip(axes, ("Submitted Python", "Strict passes"),
                                  ("Cumulative tokens per trajectory (mean)", "Trajectories passing"),
                                  strict=True):
-        ax.set(title=title, xlabel="Checkpoint", ylabel=ylabel, xticks=range(1, 9))
+        ax.set(title=title, xlabel="Checkpoint", ylabel=ylabel, xticks=steps)
         ax.set_ylim(bottom=0)
         ax.legend()
     axes[1].yaxis.set_major_locator(MaxNLocator(integer=True))
-    return fig, axes, "Three tasks, two pairs per task. Curves include every recorded attempt."
+    return fig, axes, "Two paired runs per task. Curves include every recorded attempt."
 
 
 def main():
@@ -358,7 +360,7 @@ def main():
         parser.error(f"Unknown summary kind {kind!r}")
     plt.rcParams.update({"svg.fonttype": "none", "axes.spines.top": False, "axes.spines.right": False})
     try:
-        if summary.get("suite") == "evolution":
+        if summary.get("suite") in {"evolution", "inventory-evolution"}:
             fig, axes, notes = plot_evolution(summary)
         elif summary.get("suite") == "interactive":
             fig, axes, notes = plot_interactive(summary)

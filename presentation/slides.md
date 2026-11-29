@@ -15,31 +15,37 @@ Notes:
 
 ---
 
-# One gateway for many devices and providers
+# I started with a CLI on the remote machine
 
-<!-- diagram: gateway.d2 -->
-<!-- alt: A robot rover, Android phone, Arduino board, and Raspberry Pi each connect directly to one unified gateway with three components: Network proxy, LLM gateway, and Logs. The gateway connects to Codex, Claude Code, Qwen, DeepSeek, and Gemini. -->
+When my agent CLI was small, I ran it directly on a remote host or VM.
 
-<p class="caption">One connection per device and provider gives N + M integrations instead of up to N × M pairings. Inspired by LLM gateways and network proxies such as Clash.</p>
-
-Notes:
-The N + M model counts one integration per device and provider. The prototype currently targets Linux over SSH. Other devices and providers illustrate the motivation and would need appropriate adapters.
-
----
-
-# What agent harnesses cost
-
-| Harness | Published install size | Reported RSS |
+| Harness | Install footprint | Reported RSS |
 | --- | ---: | ---: |
 | <img class="brand-icon" src="brand-icon:claude-code.png" alt=""> Claude Code | 356 MiB | 310.9 MB (cli) |
 | <img class="brand-icon" src="brand-icon:codex.svg" alt=""> Codex CLI | 478 MiB | 123.4 MB (cli) |
 | <img class="brand-icon" src="brand-icon:opencode.svg" alt=""> OpenCode | 241 MiB | 576.1 MB (cli + service) |
 | <img class="brand-icon" src="brand-icon:grok.svg" alt=""> Grok Build | 199 MiB | 96.7 MB (cli) |
-| <img class="brand-icon" src="brand-icon:deepseek.png" alt=""> DeepSeek Harness | 5.94 MiB (npm package) | 185.6 MB (cli) |
+| <img class="brand-icon" src="brand-icon:deepseek.png" alt=""> DeepSeek Harness | ≈811 MiB | 185.6 MB (cli) |
 | <img class="brand-icon" src="brand-icon:nanobot.svg" alt=""> HKUDS nanobot | ≈161 MB (wheel) | ≈420 MB (gateway) |
 
+<p class="caption">On a shared machine, each user brought their own agent and configuration. Each session wrote more logs to disk.</p>
+
 Notes:
-Install figures for Claude Code 2.1.327, Codex 0.170.0, and OpenCode 2.3.2 are image increments from Harness Resource Bench. Grok Build 1.0.92 is the Linux executable. DeepSeek 0.2.2-rc.5 is the main npm package alone. nanobot 0.4.2 is the unpacked wheel. Harness Perf Benchmark reports mean RSS for Claude Code 2.1.277, Codex 0.155.1, OpenCode v2 2.0.10, Grok Build 1.0.41, and DeepSeek 0.1.5-rc.2. The RSS benchmark sampled macOS process trees without browser or desktop clients. OpenCode used its standalone service mode. Grok and OpenCode ran in separate batches. The nanobot gateway measurement is from 0.1.5.post2.
+As the tools I used grew heavier, setting up credentials, tools, and network access for each user on each machine became tedious. The table gives size and memory snapshots for several tools. My experience describes the change over time.
+
+Install figures for Claude Code 2.1.327, Codex 0.170.0, and OpenCode 2.3.2 are image increments from Harness Resource Bench. Grok Build 1.0.92 is the Linux executable. nanobot 0.4.2 is the unpacked wheel. Harness Perf Benchmark reports mean RSS for Claude Code 2.1.277, Codex 0.155.1, OpenCode v2 2.0.10, Grok Build 1.0.41, and DeepSeek 0.1.5-rc.2. The RSS benchmark sampled macOS process trees without browser or desktop clients. OpenCode used its standalone service mode. Grok and OpenCode ran in separate batches. The nanobot gateway measurement is from 0.1.5.post2.
+
+---
+
+# I moved the agent to my laptop
+
+<!-- diagram: gateway.d2 -->
+<!-- alt: A rover, phone, Arduino, and Raspberry Pi connect through a shared gateway to five model providers. The gateway handles network access, model routing, and logs. -->
+
+<p class="caption">I configured the agent once on my laptop. Remote commands still had to cross the transport, and each fresh interpreter lost its in-memory data.</p>
+
+Notes:
+The diagram illustrates the gateway idea. In my setup, the local agent sent commands over SSH or Docker. For Docker, the local shell parsed the command, the CLI encoded the arguments as JSON, and a shell in the container parsed the script. For example, I might load a large sales view, find the top region, then rank its products. My first setup started a fresh interpreter for each command. For the follow-up, I had to reload the view or save and reopen an intermediate result. In a Python or Node.js REPL, the table and the winning region can stay in memory between calls. Code Mode lets the agent write a block that filters, groups, and ranks the rows on the target. The model only needs the small result. The database view is an illustrative workload. The later launch experiment measures the Docker command path.
 
 ---
 
@@ -95,56 +101,44 @@ Model API access stays local. Workload traffic follows the target network. The p
 
 ---
 
-# How ∅ne runs a code block
-
-Codex calls the local MCP server. ∅ne forwards the request over SSH to its worker on the target.
-
-| Step | What happens |
-| --- | --- |
-| Open | Choose Bash or Python and receive a session ID, version, and environment summary. |
-| Execute | Send a code block to the same interpreter. The next block can reuse its state. |
-| Read | Use the execution ID and a cursor to retrieve stdout and stderr. |
-| Reconnect | Find the live session and continue where the previous connection left off. |
-
-Notes:
-The per-user worker owns the interpreter processes and listens on a private Unix socket. The SSH bridge can disconnect while the worker stays alive. Closing a session and opening a new one starts a fresh interpreter.
-
----
-
 <h1 class="chapter-title">Experiments</h1>
 
 ---
 
-# Experiment 1 · Controlled command-token baseline
+# Experiment 1 · Disk footprint
 
-<!-- chart: command-tokens -->
+<!-- chart: codex-bundle -->
 
-<p class="caption">Six scripted tasks, four questions each. All 48 answers passed. Independent commands used 35 tokens on either path.</p>
+<p class="caption">Python worker baseline: Alpine rootfs (musl), BusyBox, and Python. The measured 49.77 MiB base also includes OpenSSH.</p>
 
 Notes:
-Direct SSH reused the authenticated connection and started fresh Python for every question. Each SSH task used the cheaper of repeating its setup or saving and importing a helper. The persistent Python REPL submitted setup once. Both arms used identical expressions and answer formats. Token counts cover submitted Python only, measured with o200k_base. Connection tuples and interpreter PIDs were verified. The graph sums the cumulative counts across all six tasks after each question. Source: experiments/command_token_suite.py and REPORT.md, Experiment 1.
+The large figures above the bars are payload increments. The Alpine layer is included in both stacks and drawn at the same scale. The Python worker needs an Alpine rootfs, BusyBox, and Python, alongside the worker executable. The SSH deployment additionally needs an SSH server. Unpacked official Codex 0.170.0 Linux x86-64 musl bundle versus the stripped static ∅ne worker. The voice shared libraries include GLib, GStreamer, Opus, and glibc. See the next slide for the sampled runtime memory.
 
 ---
 
-# Experiment 1 · 4.0% fewer command tokens
+# Experiment 1 · Runtime memory
 
-Three tasks, eight checkpoints each, two paired runs per task. The model extended its previous Python implementation as new requirements appeared.
+<!-- chart: memory-footprint -->
 
-| Task | SSH command tokens | REPL command tokens |
-| --- | ---: | ---: |
-| Ledger reversals and splits | 6,223 | 6,395 |
-| Layered configuration | 8,345 | 7,800 |
-| Telemetry corrections | 6,977 | 6,483 |
-| **Total** | **21,545** | **20,678** |
-
-<p class="caption">Each path passed 48/48 strict checkpoints, including regression tests. Protocol adapted from SlopCodeBench.</p>
+<p class="caption">Median proportional set size (PSS), five samples per setup on Alpine with the same Python workload.</p>
 
 Notes:
-Same low-reasoning gpt-6.2-sol on both paths. SSH kept its connection and started fresh Python. ∅ne kept the Python interpreter. Both could save files. Command totals include retries. Provider input including cached tokens fell 3.2%, and output fell 4.7%. Both replicates agreed on the direction within each task. Source: REPORT.md, Extended Experiment 1.
+Values are median proportional set size (PSS) by component from Linux procfs. Codex file-backed pages and anonymous pages are measured separately. The executable mapping is the dominant named mapping, and its PSS overlaps the page categories shown here. The Codex-side Python process is a separately launched workload control. The stack totals sum component medians. Python excludes the separately shown musl mappings. The target bridge and daemon are separate processes. Neither sampled process tree contained Node.js, glibc, or a live shell process. Rootfs size is measured separately.
 
 ---
 
-# Experiment 2 · How the script reaches Bash
+# Experiment 2 · Command tokens as requirements grow
+
+<!-- chart: evolution-tokens -->
+
+<p class="caption">Inventory passed 25/32 strict checkpoints over SSH and 27/32 with the REPL. Solid lines show paired means. Bands span the two runs.</p>
+
+Notes:
+Both paths used gpt-6.2-sol at low reasoning. SSH started fresh Python on a reused connection. ∅ne retained its interpreter. Both could save files. The three eight-checkpoint tasks passed 48/48 strict checkpoints per path. Inventory progressively added warehouse priorities, capacity, reservations, minimum fill rates, and substitute SKUs. Each checkpoint retested every previous case. Inventory required 51 SSH decisions and 46 REPL decisions, including retries. Its two paired runs had opposite token outcomes. The table pools submitted Python tokens across both runs. The chart shows the mean and range of the two paired percentage changes. The first three curves end at checkpoint 8. Sources: experiments/results/evolution.json and experiments/results/inventory-evolution.json.
+
+---
+
+# Experiment 3 · How the script reaches Bash
 
 For the same **1,177-byte script**, sending the source on stdin reduced the Docker ExecCreate JSON body from **1,609 to 169 bytes**.
 
@@ -161,7 +155,7 @@ The top table comes from fixed replays capturing the actual HTTP body at the loc
 
 ---
 
-# Command launch and serialization on Linux
+# Experiment 3 · Command launch on Linux
 
 **∅ne cut median launch time by 95.4% and peak sampled RSS by 91.5%** compared with warm PowerShell and Docker exec in this Linux pilot.
 
@@ -178,95 +172,6 @@ PowerShell 7.6.6, Docker 29.9.2, Bash 5.3.9, one Fedora host. A warm PowerShell 
 
 ---
 
-# Per-target deployment footprint
-
-| Unpacked footprint | Standalone Codex | ∅ne worker |
-| --- | ---: | ---: |
-| Added to each target | **478.09 MiB** | **9.17 MiB** |
-| Total with Alpine, Python, and OpenSSH | 527.85 MiB | 58.94 MiB |
-| Total with the C toolchain | 714.89 MiB | 245.97 MiB |
-
-Four scripted checks passed through the worker. We read and wrote a file, compiled C, analyzed CSV data, and verified an SSH service configuration.
-
-<p class="caption">The Codex bundle contains several static executables and optional voice libraries. Both targets use the same Alpine, Python, and task dependencies.</p>
-
-Notes:
-Unpacked Linux x86-64 footprint. Codex 0.170.0 official musl bundle versus a stripped static build of the ∅ne worker prototype. The Codex CLI, exec server, and Code Mode host are separate static binaries. The optional voice bundle includes 11.72 MiB of shared libraries and uses the glibc loader. The two task routes used deterministic scripts. Codex startup was checked separately. Docker carried the worker bridge. See REPORT.md for the executable and dependency breakdown.
-
----
-
-# What takes up disk space on each target
-
-<!-- chart: codex-bundle -->
-
-<p class="caption">Python worker baseline: Alpine rootfs (musl), BusyBox, and Python. The measured 49.77 MiB base also includes OpenSSH.</p>
-
-Notes:
-The large figures above the bars are payload increments. The Alpine layer is included in both stacks and drawn at the same scale. The Python worker needs an Alpine rootfs, BusyBox, and Python, alongside the worker executable. The SSH deployment additionally needs an SSH server. Unpacked official Codex 0.170.0 Linux x86-64 musl bundle versus the stripped static ∅ne worker. The voice shared libraries include GLib, GStreamer, Opus, and glibc. See the next slide for the sampled runtime memory.
-
----
-
-# Where the memory difference comes from
-
-<!-- chart: memory-footprint -->
-
-<p class="caption">Median proportional set size (PSS), five samples per setup on Alpine with the same Python workload.</p>
-
-Notes:
-Values are median proportional set size (PSS) by component from Linux procfs. Codex file-backed pages and anonymous pages are measured separately. The executable mapping is the dominant named mapping, and its PSS overlaps the page categories shown here. The Codex-side Python process is a separately launched workload control. The stack totals sum component medians. Python excludes the separately shown musl mappings. The target bridge and daemon are separate processes. Neither sampled process tree contained Node.js, glibc, or a live shell process. Rootfs size is measured separately.
-
----
-
-# Three configurations, 216 planned runs
-
-| Configuration | What runs in the target |
-| --- | --- |
-| Direct commands | Commands invoked via SSH, Docker, or WSL |
-| Remote agent | The same agent with access to the same model API |
-| Persistent remote REPLs | A thin worker controlled by the local agent |
-
-24 checkable tasks × 3 repetitions × 3 configurations. Tasks cover file operations, iterative data analysis, debugging, and work across environments.
-
-Notes:
-Hold the model, tasks, tool capabilities, token budgets, and time budgets fixed. Use equivalent initial states and controlled services. Include independent commands and workloads that benefit from state reuse. Measure cold setup and warm execution separately.
-
----
-
-# What changes cumulative input tokens?
-
-| Replay conditions | Stage 1 | Stage 2 | Stage 3 |
-| --- | ---: | ---: | ---: |
-| Fresh Python, full output | 484 | 1,777 | 3,873 |
-| Persistent Python, full output | 484 | 1,755 | 3,783 |
-| Fresh Python, bounded output | 288 | 992 | 2,103 |
-| Persistent Python, bounded output | 288 | 970 | 2,013 |
-
-Bounded output saved **1,769 replay input tokens** on average. Persistence saved **90** by avoiding repeated setup code.
-
-<p class="caption">Mean cumulative o200k_base input across 24 matched fixtures. All 96 fixed-code runs passed verification.</p>
-
-Notes:
-The full-output policy includes diagnostic records. Bounded output retains the answer line. Inventory and repair were zero-effect controls for persistence. Analysis saved 140 tokens and reconciliation saved 220 on average. The replay assumes two model requests per stage and retains history. Provider usage is measured separately.
-
----
-
-# Published tasks and provider token use
-
-| Model-chosen actions on DataBench | Fresh Python | Persistent ∅ne |
-| --- | ---: | ---: |
-| Correct answers across Forbes and Titanic | 6/6 | 6/6 |
-| Provider input tokens, including cached | 106,439 | 106,496 |
-| Visible tool result tokens | 138 | 138 |
-
-Both paths returned compact results and used nearly the same provider input. Two HumanEval tasks also passed all replay checks with identical replay token counts across conditions.
-
-<p class="caption">The DataBench model pilot covers two tables. A larger paired study is needed to estimate the difference in success rates.</p>
-
-Notes:
-Codex CLI 0.169.1, gpt-6.2-sol with low reasoning, 12 requests total. One Python action per question. Each question was revealed after the preceding action was run. Counts of cached tokens varied by request. HumanEval uses two published problems and their official tests against saved solution.py. The public subsets are adapted to staged tasks. For the larger comparison, cluster confidence intervals by task and set the non-inferiority margin at five percentage points before collecting data.
-
----
-
 <h1 class="chapter-title">Conclusion</h1>
 
 ---
@@ -275,7 +180,7 @@ Codex CLI 0.169.1, gpt-6.2-sol with low reasoning, 12 requests total. One Python
 
 **∅ne** keeps Bash and Python sessions alive across SSH reconnects. The command is `one`.
 
-Evolving Python tasks used **4.0% fewer command tokens** with a persistent REPL. Worker deployment **9.17 MiB per target**, versus **478.09 MiB** for the full Codex CLI bundle.
+Across three eight-checkpoint tasks, the persistent REPL used **4.0% fewer command tokens**. Worker deployment **9.17 MiB per target**, versus **478.09 MiB** for the full Codex CLI bundle.
 
 | Related work | Public release |
 | --- | --- |

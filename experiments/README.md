@@ -88,6 +88,19 @@ uv run --locked --script experiments/task_curves.py experiments/results/evolutio
 
 The runner records every submitted command including retries, provider usage, and strict checkpoint outcomes. The verifier is outside the token budget. The protocol draws on [SlopCodeBench](https://arxiv.org/abs/2603.24755).
 
+## Experiment 2: progressive inventory allocation
+
+This extension applies the same evolving-contract runner to one synthetic inventory allocation task with 16 checkpoints. It uses `gpt-6.2-sol` at low reasoning, two paired repeats, an isolated Docker target, and the same SSH and ∅ne session paths as Experiment 1. The model sees one requirement at a time and gets up to three decisions per checkpoint. The hidden input/output pairs and their expected results are defined in `inventory_evolution_cases.py`; at each checkpoint, the grader checks all disclosed pairs. `unmet` retains every requested SKU, including zero quantity. Checkpoint 2 omits zero-stock SKUs from `allocations` while retaining them in `unmet` with value zero. Checkpoint 4's `requested` field is a list, and `requests` introduced at checkpoint 5 is an object of SKU-to-integer quantities. Without `requested_order`, shared capacity is consumed in the JSON key order of `requests`. Substitution stock is shared and cannot be allocated twice.
+
+```sh
+uv run --with tiktoken==0.12.0 python experiments/evolution_bench.py --case inventory --pairs 2
+uv run --locked --script experiments/task_curves.py experiments/results/inventory-evolution.json experiments/results/inventory-evolution.svg
+```
+
+The primary result uses the clarified requirements above. Across 64 cumulative checkpoint visits, all disclosed checks passed at 52 visits; three of the four trajectories still had checkpoint 14 failing at the final checkpoint. The SSH arm averaged 12,497 submitted Python tokens per trajectory and the persistent REPL averaged 11,654; counts include retries. These are small paired pilot results, not a quality-equivalence finding. The SVG shows cumulative submitted tokens and the number of trajectories passing all checks at each checkpoint.
+
+The first completed run is preserved separately as `results/inventory-evolution-diagnostic.json`. Its checkpoint 2 wording omitted zero-stock SKUs without naming the output field; the hidden expected result omitted the SKU from `allocations` but retained it in `unmet` with zero, following checkpoint 1's output contract. All four paths failed that checkpoint, and the cumulative regression check therefore stayed false in later stages. This ambiguity accounts for four checkpoint 2 strict failures; the resulting token totals should not be read as task complexity. The clarified run still had new model failures at checkpoints 12 and 14. Two interrupted pretests exposed an unspecified input field and an inconsistent expected result before the complete runs.
+
 ## Joined-table follow-ups over SSH
 
 Build the target image using the two-target setup above. The Python fixture writes a synthetic fact table and a small dimension table into the same target workspace. The eight questions progressively ask for joined counts, sums, filtered groups, maxima and regional winners.

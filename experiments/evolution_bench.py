@@ -10,12 +10,14 @@ import tempfile
 
 import tiktoken
 
-from evolution_cases import CASES
+from evolution_cases import CASES as BASELINE_CASES
+from inventory_evolution_cases import CASES as INVENTORY_CASES
 from remote_bench import MAX_ACTIONS, ROOT, USAGE_KEYS, execute, model_action
 from remote_targets import RemoteTargets
 from reuse_live import LIVE_SCHEMA
 
 MODES = ("ssh", "one")
+CASES = {**BASELINE_CASES, **INVENTORY_CASES}
 MAX_DECISIONS = 3
 
 
@@ -100,12 +102,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pairs", type=int, default=2)
     parser.add_argument("--model", default="gpt-6.2-sol")
-    parser.add_argument("--output", type=Path, default=ROOT / "experiments/results/evolution.json")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--case", choices=tuple(CASES), help="run a single task")
     opts = parser.parse_args()
     if opts.pairs < 1:
         parser.error("--pairs must be positive")
-    summary = {"suite": "evolution", "model": opts.model, "reasoning": "low",
-               "encoding": "o200k_base", "pairs": opts.pairs, "trials": []}
+    selected = [opts.case] if opts.case else list(BASELINE_CASES)
+    if opts.output is None:
+        filename = f"{opts.case}-evolution.json" if opts.case else "evolution.json"
+        opts.output = ROOT / "experiments/results" / filename
+    summary = {"suite": "inventory-evolution" if selected == ["inventory"] else "evolution",
+               "model": opts.model, "reasoning": "low", "encoding": "o200k_base",
+               "pairs": opts.pairs, "trials": []}
     opts.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=6) as pool:
         binary = Path(temp) / "one"
@@ -113,9 +121,16 @@ def main():
                        env={**os.environ, "CGO_ENABLED": "0"}, check=True)
         from concurrent.futures import as_completed
         futures = [pool.submit(trial, binary, case, mode, pair, opts.model)
-                   for pair in range(1, opts.pairs + 1) for case in CASES for mode in MODES]
+                   for pair in range(1, opts.pairs + 1) for case in selected for mode in MODES]
         for future in as_completed(futures):
-            summary["trials"].append(future.result())
+            result = future.result()
+            if "inventory" in selected:
+                for stage in result["stages"]:
+                    stage["actions"] = [
+                        {key: value for key, value in action.items() if key not in ("code", "response")}
+                        for action in stage["actions"]
+                    ]
+            summary["trials"].append(result)
             pending = opts.output.with_suffix(".tmp")
             pending.write_text(json.dumps(summary, indent=2) + "\n")
             pending.replace(opts.output)

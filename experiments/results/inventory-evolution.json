@@ -1,0 +1,3695 @@
+{
+  "suite": "inventory-evolution",
+  "model": "gpt-6.2-sol",
+  "reasoning": "low",
+  "encoding": "o200k_base",
+  "pairs": 2,
+  "trials": [
+    {
+      "task": "inventory",
+      "mode": "one",
+      "pair": 2,
+      "stages": [
+        {
+          "step": 1,
+          "checks": [
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 7.312,
+              "code_bytes": 1788,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 423
+            }
+          ],
+          "usage": {
+            "input_tokens": 18029,
+            "cached_input_tokens": 16512,
+            "output_tokens": 498,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18029,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 498,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 423
+        },
+        {
+          "step": 2,
+          "checks": [
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 5.859,
+              "code_bytes": 1989,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 462
+            }
+          ],
+          "usage": {
+            "input_tokens": 18595,
+            "cached_input_tokens": 16512,
+            "output_tokens": 540,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18595,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 540,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 462
+        },
+        {
+          "step": 3,
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.091,
+              "code_bytes": 469,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 180
+            }
+          ],
+          "usage": {
+            "input_tokens": 19195,
+            "cached_input_tokens": 16512,
+            "output_tokens": 229,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19195,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 229,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 180
+        },
+        {
+          "step": 4,
+          "checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.137,
+              "code_bytes": 1049,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 310
+            }
+          ],
+          "usage": {
+            "input_tokens": 19472,
+            "cached_input_tokens": 16512,
+            "output_tokens": 404,
+            "reasoning_output_tokens": 22
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19472,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 404,
+                "reasoning_output_tokens": 22
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 310
+        },
+        {
+          "step": 5,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.878,
+              "code_bytes": 1145,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 351
+            }
+          ],
+          "usage": {
+            "input_tokens": 19896,
+            "cached_input_tokens": 19328,
+            "output_tokens": 487,
+            "reasoning_output_tokens": 67
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19896,
+                "cached_input_tokens": 19328,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 487,
+                "reasoning_output_tokens": 67
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 351
+        },
+        {
+          "step": 6,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.745,
+              "code_bytes": 1345,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 424
+            }
+          ],
+          "usage": {
+            "input_tokens": 20345,
+            "cached_input_tokens": 16512,
+            "output_tokens": 634,
+            "reasoning_output_tokens": 137
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 20345,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 634,
+                "reasoning_output_tokens": 137
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 424
+        },
+        {
+          "step": 7,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.399,
+              "code_bytes": 1166,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 341
+            }
+          ],
+          "usage": {
+            "input_tokens": 20875,
+            "cached_input_tokens": 0,
+            "output_tokens": 394,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 20875,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 394,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 341
+        },
+        {
+          "step": 8,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 9.506,
+              "code_bytes": 3190,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 796
+            }
+          ],
+          "usage": {
+            "input_tokens": 21337,
+            "cached_input_tokens": 16512,
+            "output_tokens": 960,
+            "reasoning_output_tokens": 45
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21337,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 960,
+                "reasoning_output_tokens": 45
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 796
+        },
+        {
+          "step": 9,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 2.892,
+              "code_bytes": 772,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 264
+            }
+          ],
+          "usage": {
+            "input_tokens": 22288,
+            "cached_input_tokens": 16512,
+            "output_tokens": 314,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22288,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 314,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 264
+        },
+        {
+          "step": 10,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.805,
+              "code_bytes": 1983,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 576
+            }
+          ],
+          "usage": {
+            "input_tokens": 22660,
+            "cached_input_tokens": 16512,
+            "output_tokens": 667,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22660,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 667,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 576
+        },
+        {
+          "step": 11,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 5.759,
+              "code_bytes": 2246,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 581
+            }
+          ],
+          "usage": {
+            "input_tokens": 23360,
+            "cached_input_tokens": 16512,
+            "output_tokens": 757,
+            "reasoning_output_tokens": 76
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 23360,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 757,
+                "reasoning_output_tokens": 76
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 581
+        },
+        {
+          "step": 12,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 8.114,
+              "code_bytes": 3605,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 871
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.008,
+              "code_bytes": 1397,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 366
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 12.133,
+              "code_bytes": 3646,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 823
+            }
+          ],
+          "usage": {
+            "input_tokens": 74695,
+            "cached_input_tokens": 53120,
+            "output_tokens": 2674,
+            "reasoning_output_tokens": 271
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24083,
+                "cached_input_tokens": 20096,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1051,
+                "reasoning_output_tokens": 52
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 25084,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 596,
+                "reasoning_output_tokens": 154
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 25528,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1027,
+                "reasoning_output_tokens": 65
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 2060
+        },
+        {
+          "step": 13,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 9.115,
+              "code_bytes": 4709,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 1139
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.862,
+              "code_bytes": 1151,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 306
+            }
+          ],
+          "usage": {
+            "input_tokens": 54387,
+            "cached_input_tokens": 37376,
+            "output_tokens": 1850,
+            "reasoning_output_tokens": 209
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 26552,
+                "cached_input_tokens": 20864,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1338,
+                "reasoning_output_tokens": 57
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 27835,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 512,
+                "reasoning_output_tokens": 152
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1445
+        },
+        {
+          "step": 14,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.095,
+              "code_bytes": 1186,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 406
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.798,
+              "code_bytes": 1126,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 275
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.101,
+              "code_bytes": 1481,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 372
+            }
+          ],
+          "usage": {
+            "input_tokens": 86131,
+            "cached_input_tokens": 68480,
+            "output_tokens": 1664,
+            "reasoning_output_tokens": 393
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 28266,
+                "cached_input_tokens": 26496,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 467,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 28755,
+                "cached_input_tokens": 25472,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 619,
+                "reasoning_output_tokens": 266
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 29110,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 578,
+                "reasoning_output_tokens": 127
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1053
+        },
+        {
+          "step": 15,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.626,
+              "code_bytes": 1232,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 380
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.006,
+              "code_bytes": 702,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 214
+            }
+          ],
+          "usage": {
+            "input_tokens": 59630,
+            "cached_input_tokens": 40192,
+            "output_tokens": 892,
+            "reasoning_output_tokens": 182
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 29589,
+                "cached_input_tokens": 19072,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 530,
+                "reasoning_output_tokens": 80
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 30041,
+                "cached_input_tokens": 21120,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 362,
+                "reasoning_output_tokens": 102
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 594
+        },
+        {
+          "step": 16,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.937,
+              "code_bytes": 1108,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 341
+            }
+          ],
+          "usage": {
+            "input_tokens": 30364,
+            "cached_input_tokens": 16512,
+            "output_tokens": 414,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 30364,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 414,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 341
+        }
+      ]
+    },
+    {
+      "task": "inventory",
+      "mode": "ssh",
+      "pair": 2,
+      "stages": [
+        {
+          "step": 1,
+          "checks": [
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 36.384,
+              "code_bytes": 2303,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 602
+            }
+          ],
+          "usage": {
+            "input_tokens": 18024,
+            "cached_input_tokens": 16512,
+            "output_tokens": 751,
+            "reasoning_output_tokens": 31
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18024,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 751,
+                "reasoning_output_tokens": 31
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 602
+        },
+        {
+          "step": 2,
+          "checks": [
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 34.33,
+              "code_bytes": 1454,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 447
+            }
+          ],
+          "usage": {
+            "input_tokens": 18791,
+            "cached_input_tokens": 16512,
+            "output_tokens": 533,
+            "reasoning_output_tokens": 17
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18791,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 533,
+                "reasoning_output_tokens": 17
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 447
+        },
+        {
+          "step": 3,
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 66.599,
+              "code_bytes": 860,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 323
+            }
+          ],
+          "usage": {
+            "input_tokens": 19346,
+            "cached_input_tokens": 16512,
+            "output_tokens": 404,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19346,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 404,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 323
+        },
+        {
+          "step": 4,
+          "checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.931,
+              "code_bytes": 1767,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 584
+            }
+          ],
+          "usage": {
+            "input_tokens": 19798,
+            "cached_input_tokens": 16512,
+            "output_tokens": 746,
+            "reasoning_output_tokens": 43
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19798,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 746,
+                "reasoning_output_tokens": 43
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 584
+        },
+        {
+          "step": 5,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 41.984,
+              "code_bytes": 2082,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 624
+            }
+          ],
+          "usage": {
+            "input_tokens": 20543,
+            "cached_input_tokens": 16512,
+            "output_tokens": 717,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 20543,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 717,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 624
+        },
+        {
+          "step": 6,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 67.654,
+              "code_bytes": 1015,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 381
+            }
+          ],
+          "usage": {
+            "input_tokens": 21291,
+            "cached_input_tokens": 16512,
+            "output_tokens": 464,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21291,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 464,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 381
+        },
+        {
+          "step": 7,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.603,
+              "code_bytes": 1435,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 446
+            }
+          ],
+          "usage": {
+            "input_tokens": 21790,
+            "cached_input_tokens": 16512,
+            "output_tokens": 511,
+            "reasoning_output_tokens": 10
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21790,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 511,
+                "reasoning_output_tokens": 10
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 446
+        },
+        {
+          "step": 8,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 40.605,
+              "code_bytes": 2299,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 627
+            }
+          ],
+          "usage": {
+            "input_tokens": 22358,
+            "cached_input_tokens": 16512,
+            "output_tokens": 742,
+            "reasoning_output_tokens": 20
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22358,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 742,
+                "reasoning_output_tokens": 20
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 627
+        },
+        {
+          "step": 9,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 66.294,
+              "code_bytes": 745,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 254
+            }
+          ],
+          "usage": {
+            "input_tokens": 23116,
+            "cached_input_tokens": 16512,
+            "output_tokens": 325,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 23116,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 325,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 254
+        },
+        {
+          "step": 10,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 44.786,
+              "code_bytes": 2122,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 610
+            }
+          ],
+          "usage": {
+            "input_tokens": 23481,
+            "cached_input_tokens": 16512,
+            "output_tokens": 749,
+            "reasoning_output_tokens": 33
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 23481,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 749,
+                "reasoning_output_tokens": 33
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 610
+        },
+        {
+          "step": 11,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 44.132,
+              "code_bytes": 1996,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 585
+            }
+          ],
+          "usage": {
+            "input_tokens": 24247,
+            "cached_input_tokens": 16512,
+            "output_tokens": 767,
+            "reasoning_output_tokens": 73
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24247,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 767,
+                "reasoning_output_tokens": 73
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 585
+        },
+        {
+          "step": 12,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 49.35,
+              "code_bytes": 2027,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 521
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 43.327,
+              "code_bytes": 1598,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 462
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 46.454,
+              "code_bytes": 1932,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 505
+            }
+          ],
+          "usage": {
+            "input_tokens": 76712,
+            "cached_input_tokens": 54144,
+            "output_tokens": 1827,
+            "reasoning_output_tokens": 108
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24983,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 586,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 25592,
+                "cached_input_tokens": 21120,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 611,
+                "reasoning_output_tokens": 68
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 26137,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 630,
+                "reasoning_output_tokens": 40
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1488
+        },
+        {
+          "step": 13,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 43.949,
+              "code_bytes": 3573,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 909
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 74.586,
+              "code_bytes": 1257,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 350
+            }
+          ],
+          "usage": {
+            "input_tokens": 54605,
+            "cached_input_tokens": 47104,
+            "output_tokens": 1545,
+            "reasoning_output_tokens": 111
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 26789,
+                "cached_input_tokens": 21632,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1077,
+                "reasoning_output_tokens": 52
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 27816,
+                "cached_input_tokens": 25472,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 468,
+                "reasoning_output_tokens": 59
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1259
+        },
+        {
+          "step": 14,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 67.024,
+              "code_bytes": 1202,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 444
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 44.135,
+              "code_bytes": 1867,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 576
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 43.639,
+              "code_bytes": 1675,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 486
+            }
+          ],
+          "usage": {
+            "input_tokens": 86658,
+            "cached_input_tokens": 60800,
+            "output_tokens": 2343,
+            "reasoning_output_tokens": 557
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 28296,
+                "cached_input_tokens": 27776,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 538,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 28838,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 945,
+                "reasoning_output_tokens": 279
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 29524,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 860,
+                "reasoning_output_tokens": 278
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1506
+        },
+        {
+          "step": 15,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 44.335,
+              "code_bytes": 1568,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 461
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 69.015,
+              "code_bytes": 954,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 346
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 67.839,
+              "code_bytes": 820,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 293
+            }
+          ],
+          "usage": {
+            "input_tokens": 91918,
+            "cached_input_tokens": 70272,
+            "output_tokens": 1827,
+            "reasoning_output_tokens": 482
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 30134,
+                "cached_input_tokens": 28800,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 608,
+                "reasoning_output_tokens": 67
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 30677,
+                "cached_input_tokens": 24960,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 631,
+                "reasoning_output_tokens": 203
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 31107,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 588,
+                "reasoning_output_tokens": 212
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1100
+        },
+        {
+          "step": 16,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 44.192,
+              "code_bytes": 1521,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 461
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 46.383,
+              "code_bytes": 2138,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 677
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 70.546,
+              "code_bytes": 974,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 353
+            }
+          ],
+          "usage": {
+            "input_tokens": 96456,
+            "cached_input_tokens": 49536,
+            "output_tokens": 2092,
+            "reasoning_output_tokens": 330
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 31528,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 608,
+                "reasoning_output_tokens": 69
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 32069,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 928,
+                "reasoning_output_tokens": 140
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 32859,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 556,
+                "reasoning_output_tokens": 121
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1491
+        }
+      ]
+    },
+    {
+      "task": "inventory",
+      "mode": "ssh",
+      "pair": 1,
+      "stages": [
+        {
+          "step": 1,
+          "checks": [
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 33.369,
+              "code_bytes": 2078,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 540
+            }
+          ],
+          "usage": {
+            "input_tokens": 18026,
+            "cached_input_tokens": 16512,
+            "output_tokens": 637,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18026,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 637,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 540
+        },
+        {
+          "step": 2,
+          "checks": [
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 66.108,
+              "code_bytes": 1184,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 357
+            }
+          ],
+          "usage": {
+            "input_tokens": 18731,
+            "cached_input_tokens": 16512,
+            "output_tokens": 434,
+            "reasoning_output_tokens": 18
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18731,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 434,
+                "reasoning_output_tokens": 18
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 357
+        },
+        {
+          "step": 3,
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 48.876,
+              "code_bytes": 716,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 268
+            }
+          ],
+          "usage": {
+            "input_tokens": 19205,
+            "cached_input_tokens": 16512,
+            "output_tokens": 304,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19205,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 304,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 268
+        },
+        {
+          "step": 4,
+          "checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 36.214,
+              "code_bytes": 1974,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 602
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 34.263,
+              "code_bytes": 1986,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 641
+            }
+          ],
+          "usage": {
+            "input_tokens": 39818,
+            "cached_input_tokens": 34304,
+            "output_tokens": 1500,
+            "reasoning_output_tokens": 84
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19576,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 744,
+                "reasoning_output_tokens": 52
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 20242,
+                "cached_input_tokens": 17792,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 756,
+                "reasoning_output_tokens": 32
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1243
+        },
+        {
+          "step": 5,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 34.38,
+              "code_bytes": 1957,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 585
+            }
+          ],
+          "usage": {
+            "input_tokens": 21007,
+            "cached_input_tokens": 16512,
+            "output_tokens": 674,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21007,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 674,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 585
+        },
+        {
+          "step": 6,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 49.767,
+              "code_bytes": 935,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 340
+            }
+          ],
+          "usage": {
+            "input_tokens": 21712,
+            "cached_input_tokens": 0,
+            "output_tokens": 409,
+            "reasoning_output_tokens": 9
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21712,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 409,
+                "reasoning_output_tokens": 9
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 340
+        },
+        {
+          "step": 7,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.581,
+              "code_bytes": 1829,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 580
+            }
+          ],
+          "usage": {
+            "input_tokens": 22145,
+            "cached_input_tokens": 16512,
+            "output_tokens": 669,
+            "reasoning_output_tokens": 16
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22145,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 669,
+                "reasoning_output_tokens": 16
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 580
+        },
+        {
+          "step": 8,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 72.786,
+              "code_bytes": 2378,
+              "visible_bytes": 89,
+              "stdout_bytes": 0,
+              "stderr_bytes": 89,
+              "exit_code": 1,
+              "tokens": 643
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.385,
+              "code_bytes": 2567,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 714
+            }
+          ],
+          "usage": {
+            "input_tokens": 46472,
+            "cached_input_tokens": 38144,
+            "output_tokens": 1610,
+            "reasoning_output_tokens": 41
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22846,
+                "cached_input_tokens": 21632,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 770,
+                "reasoning_output_tokens": 22
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 23626,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 840,
+                "reasoning_output_tokens": 19
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1357
+        },
+        {
+          "step": 9,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 48.936,
+              "code_bytes": 685,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 239
+            }
+          ],
+          "usage": {
+            "input_tokens": 24483,
+            "cached_input_tokens": 19328,
+            "output_tokens": 309,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24483,
+                "cached_input_tokens": 19328,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 309,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 239
+        },
+        {
+          "step": 10,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.404,
+              "code_bytes": 1759,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 534
+            }
+          ],
+          "usage": {
+            "input_tokens": 24832,
+            "cached_input_tokens": 16512,
+            "output_tokens": 618,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24832,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 618,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 534
+        },
+        {
+          "step": 11,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.655,
+              "code_bytes": 1608,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 469
+            }
+          ],
+          "usage": {
+            "input_tokens": 25483,
+            "cached_input_tokens": 16512,
+            "output_tokens": 640,
+            "reasoning_output_tokens": 92
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 25483,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 640,
+                "reasoning_output_tokens": 92
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 469
+        },
+        {
+          "step": 12,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.395,
+              "code_bytes": 2717,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 662
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 34.856,
+              "code_bytes": 1767,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 452
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 34.792,
+              "code_bytes": 2508,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 620
+            }
+          ],
+          "usage": {
+            "input_tokens": 80323,
+            "cached_input_tokens": 49536,
+            "output_tokens": 2155,
+            "reasoning_output_tokens": 127
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 26073,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 780,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 26857,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 597,
+                "reasoning_output_tokens": 63
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 27393,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 778,
+                "reasoning_output_tokens": 64
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1734
+        },
+        {
+          "step": 13,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 36.875,
+              "code_bytes": 4056,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 955
+            }
+          ],
+          "usage": {
+            "input_tokens": 28169,
+            "cached_input_tokens": 19072,
+            "output_tokens": 1121,
+            "reasoning_output_tokens": 38
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 28169,
+                "cached_input_tokens": 19072,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1121,
+                "reasoning_output_tokens": 38
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 955
+        },
+        {
+          "step": 14,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 50.086,
+              "code_bytes": 1310,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 496
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.532,
+              "code_bytes": 1716,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 486
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 35.589,
+              "code_bytes": 1611,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 490
+            }
+          ],
+          "usage": {
+            "input_tokens": 89684,
+            "cached_input_tokens": 41216,
+            "output_tokens": 2178,
+            "reasoning_output_tokens": 428
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 29305,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 584,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 29893,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 627,
+                "reasoning_output_tokens": 55
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 30486,
+                "cached_input_tokens": 24704,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 967,
+                "reasoning_output_tokens": 373
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1472
+        },
+        {
+          "step": 15,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 36.288,
+              "code_bytes": 1610,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 426
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 49.129,
+              "code_bytes": 842,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 311
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 65.414,
+              "code_bytes": 1180,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 390
+            }
+          ],
+          "usage": {
+            "input_tokens": 94744,
+            "cached_input_tokens": 49536,
+            "output_tokens": 1621,
+            "reasoning_output_tokens": 277
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 31108,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 521,
+                "reasoning_output_tokens": 28
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 31622,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 534,
+                "reasoning_output_tokens": 144
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 32014,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 566,
+                "reasoning_output_tokens": 105
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1127
+        },
+        {
+          "step": 16,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 36.469,
+              "code_bytes": 1424,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 438
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 48.687,
+              "code_bytes": 1118,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 429
+            }
+          ],
+          "usage": {
+            "input_tokens": 99123,
+            "cached_input_tokens": 68736,
+            "output_tokens": 1351,
+            "reasoning_output_tokens": 313
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 32520,
+                "cached_input_tokens": 30336,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 529,
+                "reasoning_output_tokens": 26
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 33043,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 666,
+                "reasoning_output_tokens": 151
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 33560,
+                "cached_input_tokens": 21888,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 156,
+                "reasoning_output_tokens": 136
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 867
+        }
+      ]
+    },
+    {
+      "task": "inventory",
+      "mode": "one",
+      "pair": 1,
+      "stages": [
+        {
+          "step": 1,
+          "checks": [
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 9.126,
+              "code_bytes": 2179,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 549
+            }
+          ],
+          "usage": {
+            "input_tokens": 18027,
+            "cached_input_tokens": 16512,
+            "output_tokens": 674,
+            "reasoning_output_tokens": 18
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18027,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 674,
+                "reasoning_output_tokens": 18
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 549
+        },
+        {
+          "step": 2,
+          "checks": [
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 5.797,
+              "code_bytes": 2540,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 629
+            }
+          ],
+          "usage": {
+            "input_tokens": 18730,
+            "cached_input_tokens": 16512,
+            "output_tokens": 742,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 18730,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 742,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 629
+        },
+        {
+          "step": 3,
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.65,
+              "code_bytes": 780,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 300
+            }
+          ],
+          "usage": {
+            "input_tokens": 19513,
+            "cached_input_tokens": 16512,
+            "output_tokens": 350,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19513,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 350,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 300
+        },
+        {
+          "step": 4,
+          "checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 5.047,
+              "code_bytes": 1474,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 421
+            }
+          ],
+          "usage": {
+            "input_tokens": 19911,
+            "cached_input_tokens": 16512,
+            "output_tokens": 581,
+            "reasoning_output_tokens": 81
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 19911,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 581,
+                "reasoning_output_tokens": 81
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 421
+        },
+        {
+          "step": 5,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.089,
+              "code_bytes": 1254,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 396
+            }
+          ],
+          "usage": {
+            "input_tokens": 20452,
+            "cached_input_tokens": 16512,
+            "output_tokens": 495,
+            "reasoning_output_tokens": 29
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 20452,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 495,
+                "reasoning_output_tokens": 29
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 396
+        },
+        {
+          "step": 6,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.113,
+              "code_bytes": 631,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 257
+            }
+          ],
+          "usage": {
+            "input_tokens": 20947,
+            "cached_input_tokens": 16512,
+            "output_tokens": 329,
+            "reasoning_output_tokens": 20
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 20947,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 329,
+                "reasoning_output_tokens": 20
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 257
+        },
+        {
+          "step": 7,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.807,
+              "code_bytes": 1312,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 396
+            }
+          ],
+          "usage": {
+            "input_tokens": 21289,
+            "cached_input_tokens": 16512,
+            "output_tokens": 527,
+            "reasoning_output_tokens": 59
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21289,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 527,
+                "reasoning_output_tokens": 59
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 396
+        },
+        {
+          "step": 8,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 7.233,
+              "code_bytes": 3303,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 798
+            }
+          ],
+          "usage": {
+            "input_tokens": 21805,
+            "cached_input_tokens": 16512,
+            "output_tokens": 998,
+            "reasoning_output_tokens": 64
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 21805,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 998,
+                "reasoning_output_tokens": 64
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 798
+        },
+        {
+          "step": 9,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.756,
+              "code_bytes": 639,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 223
+            }
+          ],
+          "usage": {
+            "input_tokens": 22775,
+            "cached_input_tokens": 16512,
+            "output_tokens": 294,
+            "reasoning_output_tokens": 0
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 22775,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 294,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 223
+        },
+        {
+          "step": 10,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 6.135,
+              "code_bytes": 2169,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 596
+            }
+          ],
+          "usage": {
+            "input_tokens": 23109,
+            "cached_input_tokens": 16512,
+            "output_tokens": 740,
+            "reasoning_output_tokens": 36
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 23109,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 740,
+                "reasoning_output_tokens": 36
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 596
+        },
+        {
+          "step": 11,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 5.305,
+              "code_bytes": 1913,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 562
+            }
+          ],
+          "usage": {
+            "input_tokens": 23844,
+            "cached_input_tokens": 0,
+            "output_tokens": 736,
+            "reasoning_output_tokens": 71
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 23844,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 736,
+                "reasoning_output_tokens": 71
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 562
+        },
+        {
+          "step": 12,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 8.043,
+              "code_bytes": 3838,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 915
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.814,
+              "code_bytes": 1276,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 347
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.645,
+              "code_bytes": 1227,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 344
+            }
+          ],
+          "usage": {
+            "input_tokens": 76194,
+            "cached_input_tokens": 55680,
+            "output_tokens": 2184,
+            "reasoning_output_tokens": 294
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 24551,
+                "cached_input_tokens": 22656,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1198,
+                "reasoning_output_tokens": 139
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 25612,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 464,
+                "reasoning_output_tokens": 47
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 26031,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 522,
+                "reasoning_output_tokens": 108
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1606
+        },
+        {
+          "step": 13,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "success": true,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 8.281,
+              "code_bytes": 4271,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 1045
+            }
+          ],
+          "usage": {
+            "input_tokens": 26507,
+            "cached_input_tokens": 25984,
+            "output_tokens": 1230,
+            "reasoning_output_tokens": 43
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 26507,
+                "cached_input_tokens": 25984,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1230,
+                "reasoning_output_tokens": 43
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1045
+        },
+        {
+          "step": 14,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.952,
+              "code_bytes": 1002,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 384
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.343,
+              "code_bytes": 1098,
+              "visible_bytes": 127,
+              "stdout_bytes": 0,
+              "stderr_bytes": 127,
+              "exit_code": 1,
+              "tokens": 409
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 8.184,
+              "code_bytes": 4140,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 979
+            }
+          ],
+          "usage": {
+            "input_tokens": 84740,
+            "cached_input_tokens": 41984,
+            "output_tokens": 3104,
+            "reasoning_output_tokens": 1037
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 27747,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 472,
+                "reasoning_output_tokens": 0
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 28223,
+                "cached_input_tokens": 25472,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1113,
+                "reasoning_output_tokens": 632
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 28770,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1519,
+                "reasoning_output_tokens": 405
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1772
+        },
+        {
+          "step": 15,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 9.322,
+              "code_bytes": 4649,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 1107
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 9.031,
+              "code_bytes": 4581,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 1102
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.841,
+              "code_bytes": 838,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 285
+            }
+          ],
+          "usage": {
+            "input_tokens": 93565,
+            "cached_input_tokens": 49536,
+            "output_tokens": 3750,
+            "reasoning_output_tokens": 873
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 29930,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1468,
+                "reasoning_output_tokens": 208
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 31192,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1601,
+                "reasoning_output_tokens": 352
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 32443,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 681,
+                "reasoning_output_tokens": 313
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 2494
+        },
+        {
+          "step": 16,
+          "checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "success": false,
+          "actions": [
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 4.151,
+              "code_bytes": 1392,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 423
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.696,
+              "code_bytes": 809,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 295
+            },
+            {
+              "endpoint": "east",
+              "runtime": "python",
+              "ms": 3.762,
+              "code_bytes": 1199,
+              "visible_bytes": 0,
+              "stdout_bytes": 0,
+              "stderr_bytes": 0,
+              "exit_code": 0,
+              "tokens": 344
+            }
+          ],
+          "usage": {
+            "input_tokens": 99938,
+            "cached_input_tokens": 57472,
+            "output_tokens": 1896,
+            "reasoning_output_tokens": 629
+          },
+          "decisions": [
+            {
+              "usage": {
+                "input_tokens": 32855,
+                "cached_input_tokens": 24448,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 525,
+                "reasoning_output_tokens": 26
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 33356,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 546,
+                "reasoning_output_tokens": 176
+              },
+              "error": null
+            },
+            {
+              "usage": {
+                "input_tokens": 33727,
+                "cached_input_tokens": 16512,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 825,
+                "reasoning_output_tokens": 427
+              },
+              "error": null
+            }
+          ],
+          "command_tokens": 1062
+        }
+      ]
+    }
+  ]
+}

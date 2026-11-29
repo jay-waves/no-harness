@@ -63,6 +63,8 @@ Session-Bench v1 provides a shorter workload. A two-prompt fix averaged 113 KB f
 | DeepSeek Harness | 5.94 MiB unpacked for the `@deepseek-ai/dsh` 0.2.2-rc.5 package alone, excluding dependencies and Node.js [5] | 193 KB per two-prompt fix. One reported compressed long session reached 68.6 MB. [2, 6] | `dsh web` 0.2.2-rc.3 user report of 470–700 MB server RSS after restart and 2.0–2.1 GiB RSS plus swap after use [6] |
 | HKUDS nanobot | 0.4.2 Linux x86-64 wheel is 60.8 MB compressed and about 161 MB unpacked, excluding Python and dependencies. The unpacked size sums the wheel directory entries. [7] | Session histories and summary archives. No public per-turn rate found. [8] | Maintainer measured about 420 MB RSS for a 0.1.5.post2 gateway. No comparable figure found for 0.4.2. [9] |
 
+On Fedora x86-64 with Node.js 24.18.0 and npm 11.16.0, `npm install --omit=dev @deepseek-ai/dsh@0.2.2-rc.5` installed about 956 MiB of unpacked files in `node_modules`. Subtracting about 145 MiB for `@deepseek-ai/libreoffice-kit-wasm` gives a reference footprint of about 811 MiB, with the Node.js runtime counted separately. This is a subtraction from the default installation. The startup check used `dsh --version` on the default installation.
+
 ### Interpreting memory
 
 The DeepSeek figure covers the Web backend server process. Browser memory would be a separate measurement. The report includes a long-session restoration workload, which can raise server memory. The nanobot figure covers an older gateway process. These RSS observations use different workloads and process boundaries from the CLI benchmark's PSS figures. RSS counts resident pages in full, including shared pages. RSS plus swap also includes memory that is no longer resident. [1, 6, 9]
@@ -227,6 +229,29 @@ Both arms used `gpt-6.2-sol` at low reasoning with the same controller and a thr
 | **Total** | **21,545** | **20,678** | **−4.0%** | **48/48 · 48/48** |
 
 Both repeats agree on the direction within each task. Each arm completed all six trajectories. Provider input including cached tokens fell from 943,473 to 913,573 (3.2%) and provider output from 26,572 to 25,317 (4.7%). Cached input varied between trajectories. The measured saving is workload-dependent and the two repeats per task support a descriptive comparison. One withheld test per new rule limits behavioral coverage. [Cumulative curves](experiments/results/evolution.svg) · [Per-checkpoint data](experiments/results/evolution.json) · [Reproduction](experiments/README.md#experiment-1-command-tokens)
+
+### Experiment 2: progressively disclosed inventory allocation
+
+Experiment 2 applies the same evolving-contract procedure to a synthetic inventory allocation program. One `solve(data)` implementation receives 16 progressively disclosed requirements, from per-SKU stock aggregation through warehouse capacities, reservations, safety stock, fill-rate rules, substitutions, tie-breaking, and zero-quantity requests. Each checkpoint checks a new hidden input plus all earlier inputs. The verifier runs outside the model's tools. The SSH arm imports the program into a fresh Python process for each action over a reused SSH connection; the ∅ne arm keeps one Python namespace. Each trajectory uses its own target container built from the same Docker image, `gpt-6.2-sol` at low reasoning, and a three-decision checkpoint budget. Two paired repeats yield four trajectories per benchmark version.
+
+The primary contract specifies that `unmet` contains every request, including zero, while `allocations` omits zero-stock SKUs. `requests` is an object mapping SKU strings to integer quantities; `requested` is a separate list field. Without `requested_order`, requests are processed in their object key order. Substitution stock and warehouse capacity are shared and a stock unit cannot be allocated twice. These definitions are fixed in the private expected inputs in `experiments/inventory_evolution_cases.py`.
+
+| Primary clarified run | SSH | Persistent REPL |
+| --- | ---: | ---: |
+| Model decisions | 51 | 46 |
+| Submitted Python actions | 50 | 46 |
+| Total submitted Python tokens | 24,994 | 23,307 |
+| Mean submitted Python tokens per trajectory, retries included | 12,497 | 11,654 |
+| Strict cumulative checkpoint visits passed | 25/32 | 27/32 |
+| Trajectories passing all checks at checkpoint 16 | 0/2 | 1/2 |
+
+Across both arms, 52 of 64 cumulative checkpoint visits passed. The persistent REPL used 6.7% fewer submitted Python tokens on average, although one of two pairs used more tokens in the REPL arm. All four trajectories passed the newly introduced checkpoint 2 under the clarified contract. Two trajectories failed the new fill-rate check at checkpoint 12; three failed the shared-substitution check at checkpoint 14. The later checkpoints repaired some but not all cumulative regressions. These two pairs are descriptive pilot results and do not establish comparable task quality.
+
+An earlier completed diagnostic run used the ambiguous checkpoint 2 wording “omit SKUs with no positive stock” without naming the output field. The expected result omitted a zero-stock SKU from `allocations` but retained it in `unmet` with value zero, consistent with checkpoint 1. All four trajectories failed checkpoint 2; this accounts for four observed checkpoint 2 strict failures and caused the cumulative pass condition to remain false in every later checkpoint. The diagnostic totals are therefore not interpreted as task complexity. Two interrupted pretests exposed an unspecified input field and an inconsistent expected result. The complete diagnostic passed 4/64 cumulative checkpoint visits. The primary analysis uses the clarified contract. Both full result sets and the primary cumulative chart are available below.
+
+![Inventory allocation experiment cumulative tokens and strict passes](experiments/results/inventory-evolution.svg)
+
+[Primary per-checkpoint data](experiments/results/inventory-evolution.json) · [Ambiguous-contract diagnostic data](experiments/results/inventory-evolution-diagnostic.json) · [Runner and reproduction](experiments/README.md#experiment-2-progressive-inventory-allocation)
 
 ## Repeated queries against a remote join
 
